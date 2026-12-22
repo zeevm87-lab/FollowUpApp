@@ -1,15 +1,20 @@
 <resources>
-    <style name="Theme.FollowUpApp" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <item name="colorPrimary">#1B5E20</item>
-        <item name="colorPrimaryVariant">#003300</item>
+    <style name="Theme.FollowUpApp" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/warm_primary</item>
+        <item name="colorPrimaryVariant">@color/warm_primary_dark</item>
         <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorSecondary">#25D366</item>
+        <item name="colorSecondary">@color/warm_secondary</item>
         <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="android:statusBarColor">@color/cream_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/cream_bg</item>
     </style>
 
-    <style name="Theme.FollowUpApp.Dialog" parent="Theme.MaterialComponents.DayNight.Dialog">
-        <item name="colorPrimary">#1B5E20</item>
-        <item name="colorSecondary">#25D366</item>
+    <style name="Theme.FollowUpApp.Dialog" parent="Theme.MaterialComponents.Light.Dialog">
+        <item name="colorPrimary">@color/warm_primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/warm_secondary</item>
         <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@drawable/bg_dialog_rounded</item>
     </style>
 </resources>

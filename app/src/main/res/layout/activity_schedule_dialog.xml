@@ -1,62 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="20dp"
-    android:minWidth="300dp">
+    android:padding="22dp"
+    android:minWidth="310dp"
+    android:background="@drawable/bg_dialog_rounded">
 
     <TextView
         android:id="@+id/tvDialogTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="קביעת פולו-אפ"
-        android:textSize="18sp"
+        android:textColor="@color/text_primary"
+        android:textSize="20sp"
         android:textStyle="bold"
-        android:layout_marginBottom="6dp" />
+        android:layout_marginBottom="4dp" />
 
     <TextView
-        android:id="@+id/tvDialogPhone"
+        android:id="@+id/tvDialogContact"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="מספר: 050-0000000"
+        android:text="050-0000000"
+        android:textColor="@color/text_secondary"
         android:textSize="15sp"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="14dp" />
 
-    <Button
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
+        app:boxBackgroundColor="@color/card_surface"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxStrokeColor="@color/warm_primary">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="הערה קצרה לתזכורת (אופציונלי)"
+            android:maxLines="2"
+            android:textColor="@color/text_primary" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnOneDay"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="בעוד יום אחד"
+        android:text="מחר ב-10:00"
+        app:cornerRadius="12dp"
+        app:backgroundTint="@color/warm_primary"
         android:layout_marginBottom="8dp" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnThreeDays"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="בעוד 3 ימים"
+        android:text="בעוד 3 ימים (10:00)"
+        app:cornerRadius="12dp"
+        app:backgroundTint="@color/warm_primary"
         android:layout_marginBottom="8dp" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnOneWeek"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="בעוד שבוע"
+        android:text="בעוד שבוע (10:00)"
+        app:cornerRadius="12dp"
+        app:backgroundTint="@color/warm_primary"
         android:layout_marginBottom="8dp" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCustomTime"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="בחירת תאריך ושעה מותאמים אישית"
-        android:backgroundTint="#1565C0"
-        android:layout_marginBottom="8dp" />
+        android:textColor="@color/warm_primary"
+        app:strokeColor="@color/warm_primary"
+        app:cornerRadius="12dp"
+        android:layout_marginBottom="6dp" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCancel"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="ביטול"
-        style="@style/Widget.MaterialComponents.Button.TextButton" />
+        android:textColor="@color/text_secondary" />
 
 </LinearLayout>

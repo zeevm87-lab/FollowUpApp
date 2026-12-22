@@ -5,12 +5,31 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import java.util.Calendar
 
 object FollowUpScheduler {
 
-    fun schedule(context: Context, phoneNumber: String, triggerAtMillis: Long, delayLabel: String): ScheduledFollowUp {
+    fun calcDaysAtTenAm(days: Int): Long {
+        val cal = Calendar.getInstance().apply {
+            add(Calendar.DAY_OF_YEAR, days)
+            set(Calendar.HOUR_OF_DAY, 10)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        return cal.timeInMillis
+    }
+
+    fun schedule(
+        context: Context,
+        phoneNumber: String,
+        contactName: String,
+        triggerAtMillis: Long,
+        delayLabel: String,
+        note: String
+    ): ScheduledFollowUp {
         val id = (System.currentTimeMillis() % Int.MAX_VALUE).toInt()
-        val item = ScheduledFollowUp(id, phoneNumber, triggerAtMillis, delayLabel)
+        val item = ScheduledFollowUp(id, phoneNumber, contactName, triggerAtMillis, delayLabel, note)
         PrefsManager.saveFollowUp(context, item)
         setAlarm(context, item)
         return item
@@ -21,7 +40,9 @@ object FollowUpScheduler {
         val intent = Intent(context, ReminderReceiver::class.java).apply {
             putExtra("id", item.id)
             putExtra("phone", item.phoneNumber)
+            putExtra("contact_name", item.contactName)
             putExtra("label", item.delayLabel)
+            putExtra("note", item.note)
         }
         val pendingIntent = PendingIntent.getBroadcast(
             context,

@@ -7,14 +7,17 @@ import org.json.JSONObject
 data class ScheduledFollowUp(
     val id: Int,
     val phoneNumber: String,
+    val contactName: String,
     val triggerAtMillis: Long,
-    val delayLabel: String
+    val delayLabel: String,
+    val note: String
 )
 
 object PrefsManager {
     private const val PREFS_NAME = "followup_prefs"
     private const val KEY_MODE = "message_mode"
     private const val KEY_CUSTOM_MSG = "custom_message"
+    private const val KEY_WA_APP = "whatsapp_app"
     private const val KEY_FOLLOWUPS = "scheduled_followups"
     private const val KEY_LAST_CALL_STATE = "last_call_state"
 
@@ -22,7 +25,10 @@ object PrefsManager {
     const val MODE_CUSTOM = "custom"
     const val MODE_EMPTY = "empty"
 
-    const val DEFAULT_TEMPLATE = "היי, דיברנו לפני {time}, רציתי לשאול לאן הרוח נושבת?"
+    const val WA_REGULAR = "com.whatsapp"
+    const val WA_BUSINESS = "com.whatsapp.w4b"
+
+    const val DEFAULT_TEMPLATE = "היי, דיברנו לפני כמה ימים"
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -41,6 +47,13 @@ object PrefsManager {
         prefs(context).edit().putString(KEY_CUSTOM_MSG, msg).apply()
     }
 
+    fun getWhatsAppPackage(context: Context): String =
+        prefs(context).getString(KEY_WA_APP, WA_REGULAR) ?: WA_REGULAR
+
+    fun setWhatsAppPackage(context: Context, pkg: String) {
+        prefs(context).edit().putString(KEY_WA_APP, pkg).apply()
+    }
+
     fun getLastCallState(context: Context): String =
         prefs(context).getString(KEY_LAST_CALL_STATE, "IDLE") ?: "IDLE"
 
@@ -48,11 +61,11 @@ object PrefsManager {
         prefs(context).edit().putString(KEY_LAST_CALL_STATE, state).apply()
     }
 
-    fun buildWhatsAppMessage(context: Context, delayLabel: String): String? {
+    fun buildWhatsAppMessage(context: Context): String? {
         return when (getMessageMode(context)) {
             MODE_EMPTY -> null
-            MODE_CUSTOM -> getCustomMessage(context).replace("{time}", delayLabel)
-            else -> DEFAULT_TEMPLATE.replace("{time}", delayLabel)
+            MODE_CUSTOM -> getCustomMessage(context)
+            else -> DEFAULT_TEMPLATE
         }
     }
 
@@ -78,8 +91,10 @@ object PrefsManager {
                 ScheduledFollowUp(
                     id = obj.getInt("id"),
                     phoneNumber = obj.getString("phoneNumber"),
+                    contactName = obj.optString("contactName", ""),
                     triggerAtMillis = obj.getLong("triggerAtMillis"),
-                    delayLabel = obj.getString("delayLabel")
+                    delayLabel = obj.optString("delayLabel", ""),
+                    note = obj.optString("note", "")
                 )
             )
         }
@@ -92,8 +107,10 @@ object PrefsManager {
             val obj = JSONObject().apply {
                 put("id", item.id)
                 put("phoneNumber", item.phoneNumber)
+                put("contactName", item.contactName)
                 put("triggerAtMillis", item.triggerAtMillis)
                 put("delayLabel", item.delayLabel)
+                put("note", item.note)
             }
             arr.put(obj)
         }

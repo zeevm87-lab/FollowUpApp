@@ -8,9 +8,11 @@ class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val id = intent.getIntExtra("id", 1000)
         val phone = intent.getStringExtra("phone") ?: return
-        val label = intent.getStringExtra("label") ?: "זמן מה"
+        val contactName = intent.getStringExtra("contact_name") ?: ""
+        val label = intent.getStringExtra("label") ?: ""
+        val note = intent.getStringExtra("note") ?: ""
 
-        NotificationHelper.showFollowUpReminder(context, id, phone, label)
+        NotificationHelper.showFollowUpReminder(context, id, phone, contactName, label, note)
         PrefsManager.removeFollowUp(context, id)
     }
 }

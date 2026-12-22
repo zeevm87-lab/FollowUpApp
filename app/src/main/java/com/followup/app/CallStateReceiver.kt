@@ -12,6 +12,10 @@ import android.telephony.TelephonyManager
 import androidx.core.content.ContextCompat
 
 class CallStateReceiver : BroadcastReceiver() {
+    companion object {
+        private const val MIN_CALL_DURATION_SECONDS = 25L
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != TelephonyManager.ACTION_PHONE_STATE_CHANGED) return
 
@@ -26,18 +30,20 @@ class CallStateReceiver : BroadcastReceiver() {
             val pendingResult = goAsync()
             Handler(Looper.getMainLooper()).postDelayed({
                 try {
-                    val number = getLastCallNumber(context)
-                    if (!number.isNullOrBlank()) {
-                        NotificationHelper.showPostCallNotification(context, number)
+                    val lastCall = getLastCallInfo(context)
+                    if (lastCall != null && lastCall.second > MIN_CALL_DURATION_SECONDS) {
+                        val number = lastCall.first
+                        val contactName = ContactHelper.getContactName(context, number)
+                        NotificationHelper.showPostCallNotification(context, number, contactName)
                     }
                 } finally {
                     pendingResult.finish()
                 }
-            }, 1500)
+            }, 1800)
         }
     }
 
-    private fun getLastCallNumber(context: Context): String? {
+    private fun getLastCallInfo(context: Context): Pair<String, Long>? {
         val hasPerm = ContextCompat.checkSelfPermission(
             context,
             Manifest.permission.READ_CALL_LOG
@@ -46,14 +52,16 @@ class CallStateReceiver : BroadcastReceiver() {
 
         val cursor = context.contentResolver.query(
             CallLog.Calls.CONTENT_URI,
-            arrayOf(CallLog.Calls.NUMBER),
+            arrayOf(CallLog.Calls.NUMBER, CallLog.Calls.DURATION),
             null,
             null,
             "${CallLog.Calls.DATE} DESC"
         )
         cursor?.use {
             if (it.moveToFirst()) {
-                return it.getString(0)
+                val number = it.getString(0) ?: return null
+                val duration = it.getLong(1)
+                return Pair(number, duration)
             }
         }
         return null
