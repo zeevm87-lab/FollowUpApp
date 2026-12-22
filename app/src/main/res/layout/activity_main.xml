@@ -209,7 +209,7 @@
         <!-- Test Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnTestNotification"
-            style="@style/Widget.MaterialComponents.Button.TonalButton"
+            style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="בדיקה: הקפץ נוטיפיקציית סיום שיחה"

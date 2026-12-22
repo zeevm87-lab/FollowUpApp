@@ -126,8 +126,7 @@ object NotificationHelper {
             append("דיברת עם $display")
             if (delayLabel.isNotBlank()) append(" לפני $delayLabel")
             append(". לחץ לפתיחת וואטסאפ.")
-            if (note.isNotBlank()) append("
-הערה: $note")
+            if (note.isNotBlank()) append("\nהערה: $note")
         }
 
         val builder = NotificationCompat.Builder(context, CHANNEL_REMINDER)

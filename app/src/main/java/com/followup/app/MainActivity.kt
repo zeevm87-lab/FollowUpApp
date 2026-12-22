@@ -205,8 +205,7 @@ class MainActivity : AppCompatActivity() {
             val display = ContactHelper.formatDisplayTitle(item.contactName, item.phoneNumber)
             val infoText = buildString {
                 append(display)
-                append("
-")
+                append("\n")
                 append(fmt.format(Date(item.triggerAtMillis)))
                 if (item.note.isNotBlank()) {
                     append(" • ")
