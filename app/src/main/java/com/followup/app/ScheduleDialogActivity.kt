@@ -1,18 +1,18 @@
 package com.followup.app
 
+import android.app.DatePickerDialog
 import android.app.NotificationManager
+import android.app.TimePickerDialog
 import android.content.Context
+import android.content.DialogInterface
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.datepicker.MaterialDatePicker
-import com.google.android.material.timepicker.MaterialTimePicker
-import com.google.android.material.timepicker.TimeFormat
+import androidx.core.content.ContextCompat
 import java.util.Calendar
-import java.util.TimeZone
 
 class ScheduleDialogActivity : AppCompatActivity() {
 
@@ -61,55 +61,61 @@ class ScheduleDialogActivity : AppCompatActivity() {
     }
 
     private fun pickCustomDateTime(phone: String, contactName: String) {
-        val datePicker = MaterialDatePicker.Builder.datePicker()
-            .setTitleText("בחר תאריך לפולו-אפ")
-            .setSelection(MaterialDatePicker.todayInUtcMilliseconds())
-            .setPositiveButtonText("המשך לבחירת שעה")
-            .setNegativeButtonText("ביטול")
-            .build()
+        val cal = Calendar.getInstance()
+        val btnColor = ContextCompat.getColor(this, R.color.warm_primary)
 
-        datePicker.addOnPositiveButtonClickListener { selectionUtc ->
-            val utcCal = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
-                timeInMillis = selectionUtc
-            }
-            val year = utcCal.get(Calendar.YEAR)
-            val month = utcCal.get(Calendar.MONTH)
-            val day = utcCal.get(Calendar.DAY_OF_MONTH)
-
-            val timePicker = MaterialTimePicker.Builder()
-                .setTimeFormat(TimeFormat.CLOCK_24H)
-                .setHour(10)
-                .setMinute(0)
-                .setTitleText("בחר שעה")
-                .setPositiveButtonText("אישור")
-                .setNegativeButtonText("ביטול")
-                .build()
-
-            timePicker.addOnPositiveButtonClickListener {
-                val target = Calendar.getInstance().apply {
-                    set(year, month, day, timePicker.hour, timePicker.minute, 0)
-                    set(Calendar.MILLISECOND, 0)
+        val dateDialog = DatePickerDialog(
+            this,
+            android.R.style.Theme_DeviceDefault_Light_Dialog_Alert,
+            { _, year, month, day ->
+                val timeDialog = TimePickerDialog(
+                    this,
+                    android.R.style.Theme_DeviceDefault_Light_Dialog_Alert,
+                    { _, hour, minute ->
+                        val target = Calendar.getInstance().apply {
+                            set(year, month, day, hour, minute, 0)
+                            set(Calendar.MILLISECOND, 0)
+                        }
+                        val diffMs = target.timeInMillis - System.currentTimeMillis()
+                        if (diffMs <= 0) {
+                            Toast.makeText(this, "יש לבחור מועד עתידי", Toast.LENGTH_SHORT).show()
+                            return@TimePickerDialog
+                        }
+                        val days = (diffMs / (24L * 60L * 60L * 1000L)).toInt()
+                        val label = when {
+                            days <= 0 -> "זמן קצר"
+                            days == 1 -> "יום"
+                            else -> "$days ימים"
+                        }
+                        val note = etNote.text?.toString()?.trim() ?: ""
+                        FollowUpScheduler.schedule(this, phone, contactName, target.timeInMillis, label, note)
+                        Toast.makeText(this, "נקבע פולו-אפ מותאם אישית!", Toast.LENGTH_SHORT).show()
+                        finish()
+                    },
+                    10,
+                    0,
+                    true
+                )
+                timeDialog.setButton(DialogInterface.BUTTON_POSITIVE, "אישור", timeDialog)
+                timeDialog.setButton(DialogInterface.BUTTON_NEGATIVE, "ביטול", timeDialog)
+                timeDialog.setOnShowListener {
+                    timeDialog.getButton(DialogInterface.BUTTON_POSITIVE)?.setTextColor(btnColor)
+                    timeDialog.getButton(DialogInterface.BUTTON_NEGATIVE)?.setTextColor(btnColor)
                 }
-                val diffMs = target.timeInMillis - System.currentTimeMillis()
-                if (diffMs <= 0) {
-                    Toast.makeText(this, "יש לבחור מועד עתידי", Toast.LENGTH_SHORT).show()
-                    return@addOnPositiveButtonClickListener
-                }
-                val days = (diffMs / (24L * 60L * 60L * 1000L)).toInt()
-                val label = when {
-                    days <= 0 -> "זמן קצר"
-                    days == 1 -> "יום"
-                    else -> "$days ימים"
-                }
-                val note = etNote.text?.toString()?.trim() ?: ""
-                FollowUpScheduler.schedule(this, phone, contactName, target.timeInMillis, label, note)
-                Toast.makeText(this, "נקבע פולו-אפ מותאם אישית!", Toast.LENGTH_SHORT).show()
-                finish()
-            }
+                timeDialog.show()
+            },
+            cal.get(Calendar.YEAR),
+            cal.get(Calendar.MONTH),
+            cal.get(Calendar.DAY_OF_MONTH)
+        )
 
-            timePicker.show(supportFragmentManager, "time_picker")
+        dateDialog.datePicker.minDate = System.currentTimeMillis() - 1000
+        dateDialog.setButton(DialogInterface.BUTTON_POSITIVE, "המשך לשעה", dateDialog)
+        dateDialog.setButton(DialogInterface.BUTTON_NEGATIVE, "ביטול", dateDialog)
+        dateDialog.setOnShowListener {
+            dateDialog.getButton(DialogInterface.BUTTON_POSITIVE)?.setTextColor(btnColor)
+            dateDialog.getButton(DialogInterface.BUTTON_NEGATIVE)?.setTextColor(btnColor)
         }
-
-        datePicker.show(supportFragmentManager, "date_picker")
+        dateDialog.show()
     }
 }

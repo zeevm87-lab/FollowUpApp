@@ -39,7 +39,7 @@ class CallStateReceiver : BroadcastReceiver() {
                 } finally {
                     pendingResult.finish()
                 }
-            }, 1800)
+            }, 2500)
         }
     }
 

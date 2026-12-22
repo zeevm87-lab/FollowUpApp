@@ -31,7 +31,7 @@ object NotificationHelper {
                 "תזכורות פולו-אפ",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "תזכורת לשליחת הודעת וואטסאפ"
+                description = "תזכורת לשליחת הודעת Whatsapp"
             }
 
             nm.createNotificationChannel(postCall)
@@ -125,14 +125,14 @@ object NotificationHelper {
         val body = buildString {
             append("דיברת עם $display")
             if (delayLabel.isNotBlank()) append(" לפני $delayLabel")
-            append(". לחץ לפתיחת וואטסאפ.")
+            append(". לחץ לפתיחת Whatsapp.")
             if (note.isNotBlank()) append("\nהערה: $note")
         }
 
         val builder = NotificationCompat.Builder(context, CHANNEL_REMINDER)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle("זמן לפולו-אפ: $display")
-            .setContentText(if (note.isNotBlank()) "הערה: $note" else "לחץ לפתיחת הוואטסאפ")
+            .setContentText(if (note.isNotBlank()) "הערה: $note" else "לחץ לפתיחת הWhatsapp")
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)

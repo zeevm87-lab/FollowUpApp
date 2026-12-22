@@ -16,7 +16,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="פולו אפ לוואטסאפ"
+            android:text="פולו אפ ל-Whatsapp"
             android:textColor="@color/text_primary"
             android:textSize="24sp"
             android:textStyle="bold"
@@ -25,7 +25,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="תזכורות פשוטות בסיום שיחות מעל 25 שניות"
+            android:text="יציע לך לעשות פולו אפ Whatsapp לשיחות (מעל 25 שניות)"
             android:textColor="@color/text_secondary"
             android:textSize="14sp"
             android:layout_marginBottom="18dp" />
@@ -99,7 +99,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="הודעת הוואטסאפ"
+                    android:text="הודעת ה-Whatsapp"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold"
@@ -165,7 +165,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="אפליקציית וואטסאפ"
+                    android:text="באיזה סוג Whatsapp אתם משתמשים ?"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold"
@@ -184,7 +184,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:textColor="@color/text_primary"
-                        android:text="וואטסאפ רגיל" />
+                        android:text="Whatsapp רגיל" />
 
                     <RadioButton
                         android:id="@+id/rbWaBusiness"
@@ -192,7 +192,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:textColor="@color/text_primary"
-                        android:text="וואטסאפ ביזנס" />
+                        android:text="Whatsapp ביזנס" />
                 </RadioGroup>
 
                 <com.google.android.material.button.MaterialButton
@@ -212,7 +212,7 @@
             style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="בדיקה: הקפץ נוטיפיקציית סיום שיחה"
+            android:text="הקפץ נוטיפיקציה לצורך בדיקה"
             android:textColor="@color/warm_primary_dark"
             app:backgroundTint="@color/warm_soft_chip"
             app:cornerRadius="12dp"
