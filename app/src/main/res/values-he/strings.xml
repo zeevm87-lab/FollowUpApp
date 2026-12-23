@@ -77,6 +77,6 @@
     <string name="reminder_body_with_delay">דיברת עם %1$s לפני %2$s. לחץ לפתיחת Whatsapp.</string>
     <string name="reminder_body_no_delay">דיברת עם %1$s. לחץ לפתיחת Whatsapp.</string>
 
-    <string name="debug_call_notified">שיחה אחרונה: %1$s (%2$d שנ') — הוקפצה התראה</string>
-    <string name="debug_call_filtered">שיחה אחרונה: %1$s (%2$d שנ') — סוננה (מתחת ל-%3$d שנ')</string>
+    <string name="debug_call_notified">שיחה אחרונה: %1$s (%2$d שניות) — הוקפצה התראה</string>
+    <string name="debug_call_filtered">שיחה אחרונה: %1$s (%2$d שניות) — סוננה (מתחת ל-%3$d שניות)</string>
 </resources>
