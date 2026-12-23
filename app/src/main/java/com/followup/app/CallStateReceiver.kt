@@ -18,26 +18,60 @@ class CallStateReceiver : BroadcastReceiver() {
 
         val state = intent.getStringExtra(TelephonyManager.EXTRA_STATE) ?: return
         val prevState = PrefsManager.getLastCallState(context)
+
+        if (state == TelephonyManager.EXTRA_STATE_OFFHOOK &&
+            prevState != TelephonyManager.EXTRA_STATE_OFFHOOK
+        ) {
+            PrefsManager.setCallStartTime(context, System.currentTimeMillis())
+        }
+
         PrefsManager.setLastCallState(context, state)
 
         val wasInCall = prevState == TelephonyManager.EXTRA_STATE_OFFHOOK ||
                 prevState == TelephonyManager.EXTRA_STATE_RINGING
 
         if (state == TelephonyManager.EXTRA_STATE_IDLE && wasInCall) {
+            val startTime = PrefsManager.getCallStartTime(context)
+            PrefsManager.setCallStartTime(context, 0L)
+
+            val measuredSec = if (prevState == TelephonyManager.EXTRA_STATE_OFFHOOK && startTime > 0L) {
+                ((System.currentTimeMillis() - startTime) / 1000L).coerceAtLeast(0L)
+            } else {
+                0L
+            }
+
             val pendingResult = goAsync()
             Handler(Looper.getMainLooper()).postDelayed({
                 try {
                     val minSec = PrefsManager.getMinCallDurationSeconds(context).toLong()
                     val lastCall = getLastCallInfo(context)
-                    if (lastCall != null && lastCall.second >= minSec) {
+                    if (lastCall == null) {
+                        PrefsManager.setLastCallDebug(context, "שיחה הסתיימה, אך לא נמצאה רשומה ביומן השיחות (בדוק הרשאות)")
+                    } else {
                         val number = lastCall.first
-                        val contactName = ContactHelper.getContactName(context, number)
-                        NotificationHelper.showPostCallNotification(context, number, contactName)
+                        val callLogDuration = lastCall.second
+                        val effectiveDuration = maxOf(callLogDuration, measuredSec)
+
+                        if (effectiveDuration >= minSec) {
+                            val contactName = ContactHelper.getContactName(context, number)
+                            NotificationHelper.showPostCallNotification(context, number, contactName)
+                            PrefsManager.setLastCallDebug(
+                                context,
+                                "שיחה אחרונה: $number (${effectiveDuration} שנ') — הוקפצה התראה"
+                            )
+                        } else {
+                            PrefsManager.setLastCallDebug(
+                                context,
+                                "שיחה אחרונה: $number (${effectiveDuration} שנ') — סוננה (מתחת ל-$minSec שנ')"
+                            )
+                        }
                     }
+                } catch (e: Exception) {
+                    PrefsManager.setLastCallDebug(context, "שגיאה בזיהוי שיחה: ${e.message}")
                 } finally {
                     pendingResult.finish()
                 }
-            }, 2500)
+            }, 2200)
         }
     }
 

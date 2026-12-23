@@ -4,12 +4,14 @@ import android.Manifest
 import android.app.AlarmManager
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -20,6 +22,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -28,25 +31,47 @@ class MainActivity : AppCompatActivity() {
 
     private val REQ_PERMISSIONS = 101
 
+    private lateinit var swipeRefresh: SwipeRefreshLayout
     private lateinit var tvSubtitle: TextView
     private lateinit var tvStatus: TextView
+    private lateinit var tvLastCallDebug: TextView
     private lateinit var rgWhatsAppApp: RadioGroup
     private lateinit var etMinDuration: EditText
     private lateinit var llScheduledList: LinearLayout
+
+    private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == PrefsManager.KEY_FOLLOWUPS || key == PrefsManager.KEY_LAST_CALL_DEBUG) {
+            runOnUiThread {
+                refreshScheduledList()
+                updateLastCallDebug()
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         NotificationHelper.ensureChannels(this)
 
+        swipeRefresh = findViewById(R.id.swipeRefresh)
         tvSubtitle = findViewById(R.id.tvSubtitle)
         tvStatus = findViewById(R.id.tvStatus)
+        tvLastCallDebug = findViewById(R.id.tvLastCallDebug)
         rgWhatsAppApp = findViewById(R.id.rgWhatsAppApp)
         etMinDuration = findViewById(R.id.etMinDuration)
         llScheduledList = findViewById(R.id.llScheduledList)
 
+        swipeRefresh.setColorSchemeColors(ContextCompat.getColor(this, R.color.warm_primary))
+        swipeRefresh.setOnRefreshListener {
+            updatePermissionStatus()
+            updateLastCallDebug()
+            refreshScheduledList()
+            swipeRefresh.isRefreshing = false
+        }
+
         loadSettings()
         updatePermissionStatus()
+        updateLastCallDebug()
         refreshScheduledList()
 
         findViewById<Button>(R.id.btnPermissions).setOnClickListener {
@@ -79,14 +104,35 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        PrefsManager.getPrefs(this).registerOnSharedPreferenceChangeListener(prefsListener)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        PrefsManager.getPrefs(this).unregisterOnSharedPreferenceChangeListener(prefsListener)
+    }
+
     override fun onResume() {
         super.onResume()
         updatePermissionStatus()
+        updateLastCallDebug()
         refreshScheduledList()
     }
 
     private fun updateSubtitle(minSec: Int) {
         tvSubtitle.text = "יציע לך לעשות פולו אפ Whatsapp לשיחות (מעל $minSec שניות)"
+    }
+
+    private fun updateLastCallDebug() {
+        val info = PrefsManager.getLastCallDebug(this)
+        if (info.isBlank()) {
+            tvLastCallDebug.visibility = View.GONE
+        } else {
+            tvLastCallDebug.text = info
+            tvLastCallDebug.visibility = View.VISIBLE
+        }
     }
 
     private fun openBackgroundReliabilitySettings() {

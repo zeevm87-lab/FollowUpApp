@@ -1,6 +1,7 @@
 package com.followup.app
 
 import android.content.Context
+import android.content.SharedPreferences
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -18,8 +19,10 @@ object PrefsManager {
     private const val PREFS_NAME = "followup_prefs"
     private const val KEY_WA_APP = "whatsapp_app"
     private const val KEY_MIN_DURATION = "min_call_duration_sec"
-    private const val KEY_FOLLOWUPS = "scheduled_followups"
+    const val KEY_FOLLOWUPS = "scheduled_followups"
     private const val KEY_LAST_CALL_STATE = "last_call_state"
+    private const val KEY_CALL_START_TIME = "call_start_time"
+    const val KEY_LAST_CALL_DEBUG = "last_call_debug"
 
     const val WA_REGULAR = "com.whatsapp"
     const val WA_BUSINESS = "com.whatsapp.w4b"
@@ -27,28 +30,42 @@ object PrefsManager {
     const val DEFAULT_TEMPLATE = "היי, דיברנו לפני כמה ימים"
     const val DEFAULT_MIN_DURATION_SEC = 25
 
-    private fun prefs(context: Context) =
+    fun getPrefs(context: Context): SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     fun getWhatsAppPackage(context: Context): String =
-        prefs(context).getString(KEY_WA_APP, WA_REGULAR) ?: WA_REGULAR
+        getPrefs(context).getString(KEY_WA_APP, WA_REGULAR) ?: WA_REGULAR
 
     fun setWhatsAppPackage(context: Context, pkg: String) {
-        prefs(context).edit().putString(KEY_WA_APP, pkg).apply()
+        getPrefs(context).edit().putString(KEY_WA_APP, pkg).apply()
     }
 
     fun getMinCallDurationSeconds(context: Context): Int =
-        prefs(context).getInt(KEY_MIN_DURATION, DEFAULT_MIN_DURATION_SEC)
+        getPrefs(context).getInt(KEY_MIN_DURATION, DEFAULT_MIN_DURATION_SEC)
 
     fun setMinCallDurationSeconds(context: Context, seconds: Int) {
-        prefs(context).edit().putInt(KEY_MIN_DURATION, seconds.coerceAtLeast(0)).apply()
+        getPrefs(context).edit().putInt(KEY_MIN_DURATION, seconds.coerceAtLeast(0)).apply()
     }
 
     fun getLastCallState(context: Context): String =
-        prefs(context).getString(KEY_LAST_CALL_STATE, "IDLE") ?: "IDLE"
+        getPrefs(context).getString(KEY_LAST_CALL_STATE, "IDLE") ?: "IDLE"
 
     fun setLastCallState(context: Context, state: String) {
-        prefs(context).edit().putString(KEY_LAST_CALL_STATE, state).apply()
+        getPrefs(context).edit().putString(KEY_LAST_CALL_STATE, state).commit()
+    }
+
+    fun getCallStartTime(context: Context): Long =
+        getPrefs(context).getLong(KEY_CALL_START_TIME, 0L)
+
+    fun setCallStartTime(context: Context, millis: Long) {
+        getPrefs(context).edit().putLong(KEY_CALL_START_TIME, millis).commit()
+    }
+
+    fun getLastCallDebug(context: Context): String =
+        getPrefs(context).getString(KEY_LAST_CALL_DEBUG, "") ?: ""
+
+    fun setLastCallDebug(context: Context, info: String) {
+        getPrefs(context).edit().putString(KEY_LAST_CALL_DEBUG, info).apply()
     }
 
     fun saveFollowUp(context: Context, item: ScheduledFollowUp) {
@@ -64,7 +81,7 @@ object PrefsManager {
     }
 
     fun getFollowUps(context: Context): List<ScheduledFollowUp> {
-        val raw = prefs(context).getString(KEY_FOLLOWUPS, "[]") ?: "[]"
+        val raw = getPrefs(context).getString(KEY_FOLLOWUPS, "[]") ?: "[]"
         val arr = JSONArray(raw)
         val result = mutableListOf<ScheduledFollowUp>()
         for (i in 0 until arr.length()) {
@@ -98,6 +115,6 @@ object PrefsManager {
             }
             arr.put(obj)
         }
-        prefs(context).edit().putString(KEY_FOLLOWUPS, arr.toString()).apply()
+        getPrefs(context).edit().putString(KEY_FOLLOWUPS, arr.toString()).apply()
     }
 }
