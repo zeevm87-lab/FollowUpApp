@@ -50,6 +50,10 @@
         </receiver>
 
         <receiver
+            android:name=".PostCallCheckReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".QuickScheduleReceiver"
             android:exported="false" />
 

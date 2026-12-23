@@ -23,6 +23,7 @@ object PrefsManager {
     private const val KEY_LAST_CALL_STATE = "last_call_state"
     private const val KEY_CALL_START_TIME = "call_start_time"
     const val KEY_LAST_CALL_DEBUG = "last_call_debug"
+    private const val KEY_LAST_NOTIFIED_CALL_DATE = "last_notified_call_date"
 
     const val WA_REGULAR = "com.whatsapp"
     const val WA_BUSINESS = "com.whatsapp.w4b"
@@ -66,6 +67,13 @@ object PrefsManager {
 
     fun setLastCallDebug(context: Context, info: String) {
         getPrefs(context).edit().putString(KEY_LAST_CALL_DEBUG, info).apply()
+    }
+
+    fun getLastNotifiedCallDate(context: Context): Long =
+        getPrefs(context).getLong(KEY_LAST_NOTIFIED_CALL_DATE, 0L)
+
+    fun setLastNotifiedCallDate(context: Context, callDate: Long) {
+        getPrefs(context).edit().putLong(KEY_LAST_NOTIFIED_CALL_DATE, callDate).commit()
     }
 
     fun saveFollowUp(context: Context, item: ScheduledFollowUp) {
