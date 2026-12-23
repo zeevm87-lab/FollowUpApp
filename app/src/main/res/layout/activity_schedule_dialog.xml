@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layoutDirection="locale"
     android:background="@drawable/bg_dialog_rounded">
 
     <LinearLayout
@@ -16,7 +17,7 @@
             android:id="@+id/tvDialogTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="קביעת פולו-אפ"
+            android:text="@string/dialog_title"
             android:textColor="@color/text_primary"
             android:textSize="20sp"
             android:textStyle="bold"
@@ -34,7 +35,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="הודעת ה-Whatsapp ללקוח:"
+            android:text="@string/dialog_msg_label"
             android:textColor="@color/text_primary"
             android:textSize="14sp"
             android:textStyle="bold"
@@ -52,14 +53,14 @@
                 android:layout_height="wrap_content"
                 android:checked="true"
                 android:textColor="@color/text_primary"
-                android:text="ברירת מחדל: היי, דיברנו לפני כמה ימים" />
+                android:text="@string/dialog_msg_default_option" />
 
             <RadioButton
                 android:id="@+id/rbDialogCustom"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_primary"
-                android:text="הודעה מותאמת אישית ללקוח זה" />
+                android:text="@string/dialog_msg_custom_option" />
         </RadioGroup>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -80,7 +81,7 @@
                 android:id="@+id/etDialogCustomMsg"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="כתוב הודעת Whatsapp מותאמת..."
+                android:hint="@string/dialog_custom_msg_hint"
                 android:minLines="2"
                 android:gravity="top|start"
                 android:textColor="@color/text_primary" />
@@ -102,7 +103,7 @@
                 android:id="@+id/etNote"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="הערה אישית לעצמך (על מה דיברתם?)"
+                android:hint="@string/dialog_note_hint"
                 android:maxLines="2"
                 android:textColor="@color/text_primary" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -111,7 +112,7 @@
             android:id="@+id/btnOneDay"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="מחר ב-10:00"
+            android:text="@string/btn_one_day"
             app:cornerRadius="12dp"
             app:backgroundTint="@color/warm_primary"
             android:layout_marginBottom="8dp" />
@@ -120,7 +121,7 @@
             android:id="@+id/btnThreeDays"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="בעוד 3 ימים (10:00)"
+            android:text="@string/btn_three_days"
             app:cornerRadius="12dp"
             app:backgroundTint="@color/warm_primary"
             android:layout_marginBottom="8dp" />
@@ -129,7 +130,7 @@
             android:id="@+id/btnOneWeek"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="בעוד שבוע (10:00)"
+            android:text="@string/btn_one_week"
             app:cornerRadius="12dp"
             app:backgroundTint="@color/warm_primary"
             android:layout_marginBottom="8dp" />
@@ -139,7 +140,7 @@
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="בחירת תאריך ושעה מותאמים אישית"
+            android:text="@string/btn_custom_time"
             android:textColor="@color/warm_primary"
             app:strokeColor="@color/warm_primary"
             app:cornerRadius="12dp"
@@ -150,7 +151,7 @@
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="ביטול"
+            android:text="@string/btn_cancel"
             android:textColor="@color/text_secondary" />
 
     </LinearLayout>

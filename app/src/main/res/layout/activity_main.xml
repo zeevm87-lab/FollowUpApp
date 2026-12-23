@@ -4,7 +4,7 @@
     android:id="@+id/swipeRefresh"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layoutDirection="rtl"
+    android:layoutDirection="locale"
     android:background="@color/cream_bg">
 
     <ScrollView
@@ -22,7 +22,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="פולו אפ ל-Whatsapp"
+                android:text="@string/app_name"
                 android:textColor="@color/text_primary"
                 android:textSize="24sp"
                 android:textStyle="bold"
@@ -32,7 +32,7 @@
                 android:id="@+id/tvSubtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="יציע לך לעשות פולו אפ Whatsapp לשיחות (מעל 25 שניות)"
+                android:text=""
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp"
                 android:layout_marginBottom="18dp" />
@@ -58,7 +58,7 @@
                         android:id="@+id/tvStatus"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="בודק הרשאות..."
+                        android:text="@string/status_checking"
                         android:textColor="@color/text_primary"
                         android:textSize="14sp"
                         android:textStyle="bold"
@@ -78,7 +78,7 @@
                         android:id="@+id/btnPermissions"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="אשר הרשאות נדרשות"
+                        android:text="@string/btn_grant_permissions"
                         app:cornerRadius="12dp"
                         app:backgroundTint="@color/warm_primary"
                         android:layout_marginTop="6dp"
@@ -89,7 +89,7 @@
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="החרגה מחיסכון בסוללה והתראות מדויקות"
+                        android:text="@string/btn_battery_reliability"
                         android:textColor="@color/warm_primary"
                         app:strokeColor="@color/warm_primary"
                         app:cornerRadius="12dp" />
@@ -117,11 +117,11 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="באיזה סוג Whatsapp אתם משתמשים ?"
+                        android:text="@string/label_whatsapp_type"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textDirection="rtl"
+                        android:textDirection="locale"
                         android:layout_marginBottom="6dp" />
 
                     <RadioGroup
@@ -129,26 +129,26 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:layoutDirection="rtl"
+                        android:layoutDirection="locale"
                         android:layout_marginBottom="14dp">
 
                         <RadioButton
                             android:id="@+id/rbWaRegular"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textDirection="rtl"
+                            android:textDirection="locale"
                             android:gravity="start|center_vertical"
                             android:textColor="@color/text_primary"
-                            android:text="&#x200F;Whatsapp רגיל" />
+                            android:text="@string/wa_regular" />
 
                         <RadioButton
                             android:id="@+id/rbWaBusiness"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textDirection="rtl"
+                            android:textDirection="locale"
                             android:gravity="start|center_vertical"
                             android:textColor="@color/text_primary"
-                            android:text="&#x200F;Whatsapp ביזנס" />
+                            android:text="@string/wa_business" />
                     </RadioGroup>
 
                     <View
@@ -160,7 +160,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="משך שיחה מינימלי להקפצת פולו-אפ (בשניות)"
+                        android:text="@string/label_min_duration"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold"
@@ -182,7 +182,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="number"
-                            android:hint="ברירת מחדל: 25"
+                            android:hint="@string/hint_min_duration"
                             android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -190,7 +190,7 @@
                         android:id="@+id/btnSaveSettings"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="שמור הגדרות"
+                        android:text="@string/btn_save_settings"
                         app:cornerRadius="12dp"
                         app:backgroundTint="@color/warm_primary" />
 
@@ -203,7 +203,7 @@
                 style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="הקפץ נוטיפיקציה לצורך בדיקה"
+                android:text="@string/btn_test_notification"
                 android:textColor="@color/warm_primary_dark"
                 app:backgroundTint="@color/warm_soft_chip"
                 app:cornerRadius="12dp"
@@ -229,7 +229,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="תזכורות מתוכננות (לחץ לצפייה או עריכת הערה)"
+                        android:text="@string/label_scheduled_title"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold"

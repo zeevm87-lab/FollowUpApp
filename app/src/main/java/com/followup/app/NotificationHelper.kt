@@ -21,26 +21,26 @@ object NotificationHelper {
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             val postCall = NotificationChannel(
                 CHANNEL_POST_CALL,
-                "סיום שיחה - פולו-אפ",
+                context.getString(R.string.ch_post_call_name),
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "התראה מהירה בסיום שיחה לקביעת פולו-אפ"
+                description = context.getString(R.string.ch_post_call_desc)
             }
 
             val reminder = NotificationChannel(
                 CHANNEL_REMINDER,
-                "תזכורות פולו-אפ",
+                context.getString(R.string.ch_reminder_name),
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "תזכורת לשליחת הודעת Whatsapp"
+                description = context.getString(R.string.ch_reminder_desc)
             }
 
             val serviceCh = NotificationChannel(
                 CHANNEL_SERVICE,
-                "שירות פעיל ברקע",
+                context.getString(R.string.ch_service_name),
                 NotificationManager.IMPORTANCE_MIN
             ).apply {
-                description = "שומר על זיהוי שיחות פעיל גם כשהאפליקציה סגורה"
+                description = context.getString(R.string.ch_service_desc)
                 setShowBadge(false)
             }
 
@@ -49,7 +49,6 @@ object NotificationHelper {
             nm.createNotificationChannel(serviceCh)
         }
     }
-
 
     fun buildServiceNotification(context: Context): android.app.Notification {
         ensureChannels(context)
@@ -64,8 +63,8 @@ object NotificationHelper {
         )
         return NotificationCompat.Builder(context, CHANNEL_SERVICE)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("פולו אפ ל-Whatsapp פעיל ברקע")
-            .setContentText("ממתין לסיום שיחה")
+            .setContentTitle(context.getString(R.string.service_notif_title))
+            .setContentText(context.getString(R.string.service_notif_text))
             .setPriority(NotificationCompat.PRIORITY_MIN)
             .setOngoing(true)
             .setSilent(true)
@@ -93,14 +92,26 @@ object NotificationHelper {
 
         val builder = NotificationCompat.Builder(context, CHANNEL_POST_CALL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("פולו-אפ עם $display")
-            .setContentText("בחר זמן (10:00) או לחץ להתאמת הודעה והערה")
+            .setContentTitle(context.getString(R.string.post_call_title, display))
+            .setContentText(context.getString(R.string.post_call_text))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setContentIntent(contentPendingIntent)
-            .addAction(0, "מחר", quickActionIntent(context, phoneNumber, contactName, 1, "יום", notifId, 1))
-            .addAction(0, "3 ימים", quickActionIntent(context, phoneNumber, contactName, 3, "3 ימים", notifId, 2))
-            .addAction(0, "שבוע", quickActionIntent(context, phoneNumber, contactName, 7, "שבוע", notifId, 3))
+            .addAction(
+                0,
+                context.getString(R.string.action_tomorrow),
+                quickActionIntent(context, phoneNumber, contactName, 1, context.getString(R.string.delay_one_day), notifId, 1)
+            )
+            .addAction(
+                0,
+                context.getString(R.string.action_three_days),
+                quickActionIntent(context, phoneNumber, contactName, 3, context.getString(R.string.delay_three_days), notifId, 2)
+            )
+            .addAction(
+                0,
+                context.getString(R.string.action_one_week),
+                quickActionIntent(context, phoneNumber, contactName, 7, context.getString(R.string.delay_one_week), notifId, 3)
+            )
 
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         nm.notify(notifId, builder.build())
@@ -141,7 +152,7 @@ object NotificationHelper {
     ) {
         ensureChannels(context)
 
-        val waUrl = buildWhatsAppUrl(phoneNumber, message)
+        val waUrl = buildWhatsAppUrl(context, phoneNumber, message)
         val waIntent = Intent(Intent.ACTION_VIEW, Uri.parse(waUrl)).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
             val preferredPkg = PrefsManager.getWhatsAppPackage(context)
@@ -157,17 +168,27 @@ object NotificationHelper {
         )
 
         val display = ContactHelper.formatDisplayTitle(contactName, phoneNumber)
-        val body = buildString {
-            append("דיברת עם $display")
-            if (delayLabel.isNotBlank()) append(" לפני $delayLabel")
-            append(". לחץ לפתיחת Whatsapp.")
-            if (note.isNotBlank()) append("\nהערה: $note")
+        val baseBody = if (delayLabel.isNotBlank()) {
+            context.getString(R.string.reminder_body_with_delay, display, delayLabel)
+        } else {
+            context.getString(R.string.reminder_body_no_delay, display)
+        }
+        val body = if (note.isNotBlank()) {
+            baseBody + "\n" + context.getString(R.string.reminder_note_prefix, note)
+        } else {
+            baseBody
+        }
+
+        val contentText = if (note.isNotBlank()) {
+            context.getString(R.string.reminder_note_prefix, note)
+        } else {
+            context.getString(R.string.reminder_tap_whatsapp)
         }
 
         val builder = NotificationCompat.Builder(context, CHANNEL_REMINDER)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("זמן לפולו-אפ: $display")
-            .setContentText(if (note.isNotBlank()) "הערה: $note" else "לחץ לפתיחת ה-Whatsapp")
+            .setContentTitle(context.getString(R.string.reminder_title, display))
+            .setContentText(contentText)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
@@ -195,9 +216,9 @@ object NotificationHelper {
         }
     }
 
-    private fun buildWhatsAppUrl(phoneNumber: String, message: String): String {
+    private fun buildWhatsAppUrl(context: Context, phoneNumber: String, message: String): String {
         val formattedPhone = formatIsraeliNumberForWhatsApp(phoneNumber)
-        val finalMsg = message.ifBlank { PrefsManager.DEFAULT_TEMPLATE }
+        val finalMsg = message.ifBlank { PrefsManager.getDefaultTemplate(context) }
         val encoded = URLEncoder.encode(finalMsg, "UTF-8")
         return "https://wa.me/$formattedPhone?text=$encoded"
     }

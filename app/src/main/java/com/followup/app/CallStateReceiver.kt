@@ -39,7 +39,6 @@ class CallStateReceiver : BroadcastReceiver() {
 
         if (state == TelephonyManager.EXTRA_STATE_IDLE && wasInCall) {
             val now = System.currentTimeMillis()
-            // Debounce duplicate IDLE broadcasts within 4 seconds
             if (now - PrefsManager.getLastPostCallNotifTime(context) < 4000L) {
                 return
             }
@@ -56,7 +55,6 @@ class CallStateReceiver : BroadcastReceiver() {
             }
             val minSec = PrefsManager.getMinCallDurationSeconds(context).toLong()
 
-            // Fast path: if we already have the number from the call intent, show notification immediately (0ms delay)
             if (savedNumber.isNotBlank()) {
                 PrefsManager.setLastPostCallNotifTime(context, now)
                 if (measuredSec >= minSec) {
@@ -64,18 +62,17 @@ class CallStateReceiver : BroadcastReceiver() {
                     NotificationHelper.showPostCallNotification(context, savedNumber, contactName)
                     PrefsManager.setLastCallDebug(
                         context,
-                        "שיחה אחרונה: $savedNumber (${measuredSec} שנ') — הוקפצה התראה"
+                        context.getString(R.string.debug_call_notified, savedNumber, measuredSec)
                     )
                 } else {
                     PrefsManager.setLastCallDebug(
                         context,
-                        "שיחה אחרונה: $savedNumber (${measuredSec} שנ') — סוננה (מתחת ל-$minSec שנ')"
+                        context.getString(R.string.debug_call_filtered, savedNumber, measuredSec, minSec)
                     )
                 }
                 return
             }
 
-            // Fallback path: read last number from CallLog after short 800ms delay (like v1)
             val pendingResult = goAsync()
             Handler(Looper.getMainLooper()).postDelayed({
                 try {
@@ -89,12 +86,12 @@ class CallStateReceiver : BroadcastReceiver() {
                             NotificationHelper.showPostCallNotification(context, number, contactName)
                             PrefsManager.setLastCallDebug(
                                 context,
-                                "שיחה אחרונה: $number (${effectiveDuration} שנ') — הוקפצה התראה"
+                                context.getString(R.string.debug_call_notified, number, effectiveDuration)
                             )
                         } else {
                             PrefsManager.setLastCallDebug(
                                 context,
-                                "שיחה אחרונה: $number (${effectiveDuration} שנ') — סוננה (מתחת ל-$minSec שנ')"
+                                context.getString(R.string.debug_call_filtered, number, effectiveDuration, minSec)
                             )
                         }
                     }

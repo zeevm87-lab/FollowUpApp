@@ -95,12 +95,16 @@ class MainActivity : AppCompatActivity() {
             PrefsManager.setMinCallDurationSeconds(this, sec)
             updateSubtitle(sec)
 
-            Toast.makeText(this, "ההגדרות נשמרו", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_settings_saved), Toast.LENGTH_SHORT).show()
         }
 
         findViewById<Button>(R.id.btnTestNotification).setOnClickListener {
-            NotificationHelper.showPostCallNotification(this, "0501234567", "לקוח לדוגמה")
-            Toast.makeText(this, "הוקפצה התראת בדיקה!", Toast.LENGTH_SHORT).show()
+            NotificationHelper.showPostCallNotification(
+                this,
+                "0501234567",
+                getString(R.string.sample_contact_name)
+            )
+            Toast.makeText(this, getString(R.string.toast_test_sent), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -122,7 +126,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateSubtitle(minSec: Int) {
-        tvSubtitle.text = "יציע לך לעשות פולו אפ Whatsapp לשיחות (מעל $minSec שניות)"
+        tvSubtitle.text = getString(R.string.subtitle_format, minSec)
     }
 
     private fun updateLastCallDebug() {
@@ -143,7 +147,7 @@ class MainActivity : AppCompatActivity() {
                     data = Uri.parse("package:$packageName")
                 }
                 startActivity(intent)
-                Toast.makeText(this, "אשר התראות מדויקות ולחץ שוב להחרגת סוללה", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, getString(R.string.toast_exact_alarm_hint), Toast.LENGTH_LONG).show()
                 return
             }
         }
@@ -159,7 +163,7 @@ class MainActivity : AppCompatActivity() {
                 startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
             }
         } else {
-            Toast.makeText(this, "האפליקציה כבר מוחרגת מסוללה ומאושרת להתראות מדויקות!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_already_exempt), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -192,10 +196,10 @@ class MainActivity : AppCompatActivity() {
             ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
         }
         if (missing.isEmpty()) {
-            tvStatus.text = "הכל מוכן! האפליקציה פעילה ברקע."
+            tvStatus.text = getString(R.string.status_ready)
             CallMonitorService.start(this)
         } else {
-            tvStatus.text = "חסרות ${missing.size} הרשאות כדי לזהות שיחות ואנשי קשר."
+            tvStatus.text = getString(R.string.status_missing_permissions, missing.size)
         }
     }
 
@@ -222,28 +226,28 @@ class MainActivity : AppCompatActivity() {
         }
 
         val tvTime = TextView(this).apply {
-            text = "מועד תזכורת: ${fmt.format(Date(item.triggerAtMillis))}"
+            text = getString(R.string.edit_reminder_time, fmt.format(Date(item.triggerAtMillis)))
             setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_secondary))
             setPadding(0, 0, 0, 20)
         }
 
         val tvNoteLabel = TextView(this).apply {
-            text = "הערה אישית:"
+            text = getString(R.string.edit_note_label)
             setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
         }
         val etEditNote = EditText(this).apply {
             setText(item.note)
-            hint = "אין הערה עדיין — כתוב כאן..."
+            hint = getString(R.string.edit_note_hint)
         }
 
         val tvMsgLabel = TextView(this).apply {
-            text = "הודעת Whatsapp:"
+            text = getString(R.string.edit_msg_label)
             setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
             setPadding(0, 20, 0, 0)
         }
         val etEditMsg = EditText(this).apply {
             setText(item.message)
-            hint = PrefsManager.DEFAULT_TEMPLATE
+            hint = PrefsManager.getDefaultTemplate(this@MainActivity)
         }
 
         container.addView(tvTime)
@@ -255,17 +259,17 @@ class MainActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle(display)
             .setView(container)
-            .setPositiveButton("שמור") { _, _ ->
+            .setPositiveButton(getString(R.string.btn_save)) { _, _ ->
+                val defaultTpl = PrefsManager.getDefaultTemplate(this)
                 val updated = item.copy(
                     note = etEditNote.text?.toString()?.trim() ?: "",
-                    message = etEditMsg.text?.toString()?.trim().orEmpty()
-                        .ifBlank { PrefsManager.DEFAULT_TEMPLATE }
+                    message = etEditMsg.text?.toString()?.trim().orEmpty().ifBlank { defaultTpl }
                 )
                 FollowUpScheduler.update(this, updated)
                 refreshScheduledList()
-                Toast.makeText(this, "התזכורת עודכנה", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.toast_reminder_updated), Toast.LENGTH_SHORT).show()
             }
-            .setNegativeButton("סגור", null)
+            .setNegativeButton(getString(R.string.btn_close), null)
             .show()
     }
 
@@ -274,7 +278,7 @@ class MainActivity : AppCompatActivity() {
         val list = PrefsManager.getFollowUps(this)
         if (list.isEmpty()) {
             val tv = TextView(this).apply {
-                text = "אין כרגע תזכורות פולו-אפ מתוכננות."
+                text = getString(R.string.no_scheduled_reminders)
                 setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_secondary))
                 setPadding(4, 8, 4, 8)
             }
@@ -307,7 +311,7 @@ class MainActivity : AppCompatActivity() {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             }
             val btnDel = Button(this, null, com.google.android.material.R.attr.borderlessButtonStyle).apply {
-                text = "בטל"
+                text = getString(R.string.btn_cancel)
                 setTextColor(ContextCompat.getColor(this@MainActivity, R.color.status_warn_text))
                 setOnClickListener {
                     FollowUpScheduler.cancel(this@MainActivity, item.id)

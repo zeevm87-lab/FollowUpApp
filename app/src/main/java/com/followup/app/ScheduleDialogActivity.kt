@@ -42,7 +42,7 @@ class ScheduleDialogActivity : AppCompatActivity() {
         etDialogCustomMsg = findViewById(R.id.etDialogCustomMsg)
         etNote = findViewById(R.id.etNote)
 
-        etDialogCustomMsg.setText(PrefsManager.DEFAULT_TEMPLATE)
+        etDialogCustomMsg.setText(PrefsManager.getDefaultTemplate(this))
         rgDialogMsgMode.setOnCheckedChangeListener { _, checkedId ->
             tilDialogCustomMsg.visibility = if (checkedId == R.id.rbDialogCustom) View.VISIBLE else View.GONE
         }
@@ -51,13 +51,13 @@ class ScheduleDialogActivity : AppCompatActivity() {
             ContactHelper.formatDisplayTitle(contactName, phone)
 
         findViewById<Button>(R.id.btnOneDay).setOnClickListener {
-            scheduleDays(phone, contactName, 1, "יום")
+            scheduleDays(phone, contactName, 1, getString(R.string.delay_one_day))
         }
         findViewById<Button>(R.id.btnThreeDays).setOnClickListener {
-            scheduleDays(phone, contactName, 3, "3 ימים")
+            scheduleDays(phone, contactName, 3, getString(R.string.delay_three_days))
         }
         findViewById<Button>(R.id.btnOneWeek).setOnClickListener {
-            scheduleDays(phone, contactName, 7, "שבוע")
+            scheduleDays(phone, contactName, 7, getString(R.string.delay_one_week))
         }
         findViewById<Button>(R.id.btnCustomTime).setOnClickListener {
             pickCustomDateTime(phone, contactName)
@@ -68,10 +68,11 @@ class ScheduleDialogActivity : AppCompatActivity() {
     }
 
     private fun getChosenMessage(): String {
+        val defaultTpl = PrefsManager.getDefaultTemplate(this)
         return if (rgDialogMsgMode.checkedRadioButtonId == R.id.rbDialogCustom) {
-            etDialogCustomMsg.text?.toString()?.trim().orEmpty().ifBlank { PrefsManager.DEFAULT_TEMPLATE }
+            etDialogCustomMsg.text?.toString()?.trim().orEmpty().ifBlank { defaultTpl }
         } else {
-            PrefsManager.DEFAULT_TEMPLATE
+            defaultTpl
         }
     }
 
@@ -80,7 +81,7 @@ class ScheduleDialogActivity : AppCompatActivity() {
         val msg = getChosenMessage()
         val triggerAt = FollowUpScheduler.calcDaysAtTenAm(days)
         FollowUpScheduler.schedule(this, phone, contactName, triggerAt, label, note, msg)
-        Toast.makeText(this, "נקבע פולו-אפ בעוד $label ב-10:00", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.toast_scheduled_days, label), Toast.LENGTH_SHORT).show()
         finish()
     }
 
@@ -102,27 +103,27 @@ class ScheduleDialogActivity : AppCompatActivity() {
                         }
                         val diffMs = target.timeInMillis - System.currentTimeMillis()
                         if (diffMs <= 0) {
-                            Toast.makeText(this, "יש לבחור מועד עתידי", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this, getString(R.string.toast_pick_future), Toast.LENGTH_SHORT).show()
                             return@TimePickerDialog
                         }
                         val days = (diffMs / (24L * 60L * 60L * 1000L)).toInt()
                         val label = when {
-                            days <= 0 -> "זמן קצר"
-                            days == 1 -> "יום"
-                            else -> "$days ימים"
+                            days <= 0 -> getString(R.string.delay_short)
+                            days == 1 -> getString(R.string.delay_one_day)
+                            else -> getString(R.string.delay_days_format, days)
                         }
                         val note = etNote.text?.toString()?.trim() ?: ""
                         val msg = getChosenMessage()
                         FollowUpScheduler.schedule(this, phone, contactName, target.timeInMillis, label, note, msg)
-                        Toast.makeText(this, "נקבע פולו-אפ מותאם אישית!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, getString(R.string.toast_scheduled_custom), Toast.LENGTH_SHORT).show()
                         finish()
                     },
                     10,
                     0,
                     true
                 )
-                timeDialog.setButton(DialogInterface.BUTTON_POSITIVE, "אישור", timeDialog)
-                timeDialog.setButton(DialogInterface.BUTTON_NEGATIVE, "ביטול", timeDialog)
+                timeDialog.setButton(DialogInterface.BUTTON_POSITIVE, getString(R.string.btn_confirm), timeDialog)
+                timeDialog.setButton(DialogInterface.BUTTON_NEGATIVE, getString(R.string.btn_cancel), timeDialog)
                 timeDialog.setOnShowListener {
                     timeDialog.getButton(DialogInterface.BUTTON_POSITIVE)?.setTextColor(btnColor)
                     timeDialog.getButton(DialogInterface.BUTTON_NEGATIVE)?.setTextColor(btnColor)
@@ -135,8 +136,8 @@ class ScheduleDialogActivity : AppCompatActivity() {
         )
 
         dateDialog.datePicker.minDate = System.currentTimeMillis() - 1000
-        dateDialog.setButton(DialogInterface.BUTTON_POSITIVE, "המשך לשעה", dateDialog)
-        dateDialog.setButton(DialogInterface.BUTTON_NEGATIVE, "ביטול", dateDialog)
+        dateDialog.setButton(DialogInterface.BUTTON_POSITIVE, getString(R.string.btn_next_time), dateDialog)
+        dateDialog.setButton(DialogInterface.BUTTON_NEGATIVE, getString(R.string.btn_cancel), dateDialog)
         dateDialog.setOnShowListener {
             dateDialog.getButton(DialogInterface.BUTTON_POSITIVE)?.setTextColor(btnColor)
             dateDialog.getButton(DialogInterface.BUTTON_NEGATIVE)?.setTextColor(btnColor)

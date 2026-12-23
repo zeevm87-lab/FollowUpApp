@@ -1,3 +1,82 @@
 <resources>
-    <string name="app_name">פולו אפ ל-Whatsapp</string>
+    <string name="app_name">Follow-Up for Whatsapp</string>
+    <string name="subtitle_format">Offers a Whatsapp follow-up after calls (over %1$d sec)</string>
+    <string name="status_checking">Checking permissions...</string>
+    <string name="status_ready">All set! App is active in the background.</string>
+    <string name="status_missing_permissions">Missing %1$d permissions to detect calls and contacts.</string>
+    <string name="btn_grant_permissions">Grant required permissions</string>
+    <string name="btn_battery_reliability">Battery optimization &amp; exact alarms</string>
+    <string name="label_whatsapp_type">Which Whatsapp app do you use?</string>
+    <string name="wa_regular">Regular Whatsapp</string>
+    <string name="wa_business">Whatsapp Business</string>
+    <string name="label_min_duration">Minimum call duration for follow-up (seconds)</string>
+    <string name="hint_min_duration">Default: 25</string>
+    <string name="btn_save_settings">Save settings</string>
+    <string name="btn_test_notification">Send test notification</string>
+    <string name="label_scheduled_title">Scheduled reminders (tap to view or edit note)</string>
+    <string name="no_scheduled_reminders">No follow-up reminders scheduled.</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_confirm">Confirm</string>
+    <string name="btn_next_time">Next: pick time</string>
+    <string name="toast_settings_saved">Settings saved</string>
+    <string name="toast_test_sent">Test notification sent!</string>
+    <string name="toast_exact_alarm_hint">Allow exact alarms, then tap again for battery settings</string>
+    <string name="toast_already_exempt">Already exempt from battery optimization &amp; exact alarms!</string>
+    <string name="toast_reminder_updated">Reminder updated</string>
+    <string name="toast_pick_future">Please select a future date and time</string>
+    <string name="toast_scheduled_days">Follow-up set in %1$s at 10:00</string>
+    <string name="toast_scheduled_custom">Custom follow-up scheduled!</string>
+    <string name="toast_quick_scheduled">Follow-up set for %1$s (10:00)</string>
+    <string name="sample_contact_name">Sample Client</string>
+
+    <string name="dialog_title">Schedule Follow-Up</string>
+    <string name="dialog_msg_label">Whatsapp message to client:</string>
+    <string name="dialog_msg_default_option">Default: Hi, we spoke a few days ago</string>
+    <string name="dialog_msg_custom_option">Custom message for this client</string>
+    <string name="dialog_custom_msg_hint">Write a custom Whatsapp message...</string>
+    <string name="dialog_note_hint">Personal note (what did you talk about?)</string>
+    <string name="btn_one_day">Tomorrow at 10:00</string>
+    <string name="btn_three_days">In 3 days (10:00)</string>
+    <string name="btn_one_week">In 1 week (10:00)</string>
+    <string name="btn_custom_time">Pick custom date &amp; time</string>
+
+    <string name="edit_reminder_time">Reminder time: %1$s</string>
+    <string name="edit_note_label">Personal note:</string>
+    <string name="edit_note_hint">No note yet — write here...</string>
+    <string name="edit_msg_label">Whatsapp message:</string>
+
+    <string name="default_wa_template">Hi, we spoke a few days ago</string>
+
+    <string name="ch_post_call_name">Post-call Follow-Up</string>
+    <string name="ch_post_call_desc">Quick notification after a call to schedule a follow-up</string>
+    <string name="ch_reminder_name">Follow-Up Reminders</string>
+    <string name="ch_reminder_desc">Reminder to send a Whatsapp follow-up</string>
+    <string name="ch_service_name">Background Service</string>
+    <string name="ch_service_desc">Keeps call detection active when the app is closed</string>
+
+    <string name="service_notif_title">Follow-Up for Whatsapp is active</string>
+    <string name="service_notif_text">Waiting for a call to end</string>
+
+    <string name="post_call_title">Follow-up with %1$s</string>
+    <string name="post_call_text">Pick a time (10:00) or tap to customize message &amp; note</string>
+    <string name="action_tomorrow">Tomorrow</string>
+    <string name="action_three_days">3 days</string>
+    <string name="action_one_week">1 week</string>
+
+    <string name="delay_one_day">1 day</string>
+    <string name="delay_three_days">3 days</string>
+    <string name="delay_one_week">1 week</string>
+    <string name="delay_days_format">%1$d days</string>
+    <string name="delay_short">a short while</string>
+
+    <string name="reminder_title">Follow-up time: %1$s</string>
+    <string name="reminder_note_prefix">Note: %1$s</string>
+    <string name="reminder_tap_whatsapp">Tap to open Whatsapp</string>
+    <string name="reminder_body_with_delay">You spoke with %1$s %2$s ago. Tap to open Whatsapp.</string>
+    <string name="reminder_body_no_delay">You spoke with %1$s. Tap to open Whatsapp.</string>
+
+    <string name="debug_call_notified">Last call: %1$s (%2$d sec) — notification shown</string>
+    <string name="debug_call_filtered">Last call: %1$s (%2$d sec) — filtered (under %3$d sec)</string>
 </resources>

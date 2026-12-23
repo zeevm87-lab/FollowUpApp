@@ -12,7 +12,7 @@ data class ScheduledFollowUp(
     val triggerAtMillis: Long,
     val delayLabel: String,
     val note: String,
-    val message: String = PrefsManager.DEFAULT_TEMPLATE
+    val message: String = ""
 )
 
 object PrefsManager {
@@ -29,8 +29,10 @@ object PrefsManager {
     const val WA_REGULAR = "com.whatsapp"
     const val WA_BUSINESS = "com.whatsapp.w4b"
 
-    const val DEFAULT_TEMPLATE = "היי, דיברנו לפני כמה ימים"
     const val DEFAULT_MIN_DURATION_SEC = 25
+
+    fun getDefaultTemplate(context: Context): String =
+        context.getString(R.string.default_wa_template)
 
     fun getPrefs(context: Context): SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -99,6 +101,7 @@ object PrefsManager {
     fun getFollowUps(context: Context): List<ScheduledFollowUp> {
         val raw = getPrefs(context).getString(KEY_FOLLOWUPS, "[]") ?: "[]"
         val arr = JSONArray(raw)
+        val defaultTpl = getDefaultTemplate(context)
         val result = mutableListOf<ScheduledFollowUp>()
         for (i in 0 until arr.length()) {
             val obj = arr.getJSONObject(i)
@@ -110,7 +113,7 @@ object PrefsManager {
                     triggerAtMillis = obj.getLong("triggerAtMillis"),
                     delayLabel = obj.optString("delayLabel", ""),
                     note = obj.optString("note", ""),
-                    message = obj.optString("message", DEFAULT_TEMPLATE)
+                    message = obj.optString("message", defaultTpl).ifBlank { defaultTpl }
                 )
             )
         }

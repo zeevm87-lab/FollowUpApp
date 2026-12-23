@@ -11,7 +11,7 @@ class QuickScheduleReceiver : BroadcastReceiver() {
         val phone = intent.getStringExtra("phone") ?: return
         val contactName = intent.getStringExtra("contact_name") ?: ""
         val days = intent.getIntExtra("days", 1)
-        val label = intent.getStringExtra("label") ?: "$days ימים"
+        val label = intent.getStringExtra("label") ?: context.getString(R.string.delay_days_format, days)
         val notifId = intent.getIntExtra("notif_id", -1)
 
         val triggerAt = FollowUpScheduler.calcDaysAtTenAm(days)
@@ -23,6 +23,10 @@ class QuickScheduleReceiver : BroadcastReceiver() {
         }
 
         val display = ContactHelper.formatDisplayTitle(contactName, phone)
-        Toast.makeText(context, "נקבע פולו-אפ ל-$display (10:00)", Toast.LENGTH_SHORT).show()
+        Toast.makeText(
+            context,
+            context.getString(R.string.toast_quick_scheduled, display),
+            Toast.LENGTH_SHORT
+        ).show()
     }
 }
