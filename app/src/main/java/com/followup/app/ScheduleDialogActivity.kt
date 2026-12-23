@@ -47,8 +47,8 @@ class ScheduleDialogActivity : AppCompatActivity() {
             tilDialogCustomMsg.visibility = if (checkedId == R.id.rbDialogCustom) View.VISIBLE else View.GONE
         }
 
-        findViewById<TextView>(R.id.tvDialogContact).text =
-            ContactHelper.formatDisplayTitle(contactName, phone)
+        val displayTitle = ContactHelper.formatDisplayTitle(contactName, phone)
+        findViewById<TextView>(R.id.tvDialogContact).text = displayTitle
 
         findViewById<Button>(R.id.btnOneDay).setOnClickListener {
             scheduleDays(phone, contactName, 1, getString(R.string.delay_one_day))
@@ -61,6 +61,11 @@ class ScheduleDialogActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.btnCustomTime).setOnClickListener {
             pickCustomDateTime(phone, contactName)
+        }
+        findViewById<Button>(R.id.btnIgnoreNumber).setOnClickListener {
+            PrefsManager.addIgnoredNumber(this, phone, displayTitle)
+            Toast.makeText(this, getString(R.string.toast_number_ignored), Toast.LENGTH_SHORT).show()
+            finish()
         }
         findViewById<Button>(R.id.btnCancel).setOnClickListener {
             finish()
@@ -79,7 +84,7 @@ class ScheduleDialogActivity : AppCompatActivity() {
     private fun scheduleDays(phone: String, contactName: String, days: Int, label: String) {
         val note = etNote.text?.toString()?.trim() ?: ""
         val msg = getChosenMessage()
-        val triggerAt = FollowUpScheduler.calcDaysAtTenAm(days)
+        val triggerAt = FollowUpScheduler.calcDaysAtTenAm(this, days)
         FollowUpScheduler.schedule(this, phone, contactName, triggerAt, label, note, msg)
         Toast.makeText(this, getString(R.string.toast_scheduled_days, label), Toast.LENGTH_SHORT).show()
         finish()

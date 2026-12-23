@@ -14,7 +14,7 @@ class QuickScheduleReceiver : BroadcastReceiver() {
         val label = intent.getStringExtra("label") ?: context.getString(R.string.delay_days_format, days)
         val notifId = intent.getIntExtra("notif_id", -1)
 
-        val triggerAt = FollowUpScheduler.calcDaysAtTenAm(days)
+        val triggerAt = FollowUpScheduler.calcDaysAtTenAm(context, days)
         FollowUpScheduler.schedule(context, phone, contactName, triggerAt, label, "")
 
         if (notifId != -1) {

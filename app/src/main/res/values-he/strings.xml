@@ -1,20 +1,45 @@
 <resources>
     <string name="app_name">פולו אפ ל-Whatsapp</string>
     <string name="subtitle_format">יציע לך לעשות פולו אפ Whatsapp לשיחות (מעל %1$d שניות)</string>
+    <string name="tab_settings">הגדרות</string>
+    <string name="tab_reminders">תזכורות</string>
+
     <string name="status_checking">בודק הרשאות...</string>
     <string name="status_ready">הכל מוכן! האפליקציה פעילה ברקע.</string>
     <string name="status_missing_permissions">חסרות %1$d הרשאות כדי לזהות שיחות ואנשי קשר.</string>
     <string name="btn_grant_permissions">אשר הרשאות נדרשות</string>
     <string name="btn_battery_reliability">החרגה מחיסכון בסוללה והתראות מדויקות</string>
+
     <string name="label_whatsapp_type">באיזה סוג Whatsapp אתם משתמשים ?</string>
     <string name="wa_regular">&#x200F;Whatsapp רגיל</string>
     <string name="wa_business">&#x200F;Whatsapp ביזנס</string>
     <string name="label_min_duration">משך שיחה מינימלי להקפצת פולו-אפ (בשניות)</string>
     <string name="hint_min_duration">ברירת מחדל: 25</string>
+    <string name="label_skip_days">ימים לדילוג אוטומטי (סופי שבוע)</string>
+    <string name="skip_days_hint">תזכורות שנופלות על הימים המסומנים יידחו אוטומטית ליום הפנוי הבא.</string>
+    <string name="day_sun">א</string>
+    <string name="day_mon">ב</string>
+    <string name="day_tue">ג</string>
+    <string name="day_wed">ד</string>
+    <string name="day_thu">ה</string>
+    <string name="day_fri">ו</string>
+    <string name="day_sat">ש</string>
+
+    <string name="btn_manage_ignored">מספרים מושתקים (%1$d)</string>
+    <string name="ignored_dialog_title">מספרים שלא יוצעו שוב</string>
+    <string name="ignored_dialog_empty">אין כרגע מספרים מושתקים.</string>
+    <string name="ignored_removed_toast">המספר הוסר מרשימת ההשתקה</string>
+    <string name="btn_remove">הסר</string>
+
     <string name="btn_save_settings">שמור הגדרות</string>
     <string name="btn_test_notification">הקפץ נוטיפיקציה לצורך בדיקה</string>
-    <string name="label_scheduled_title">תזכורות מתוכננות (לחץ לצפייה או עריכת הערה)</string>
+    <string name="label_scheduled_title">תזכורות מתוכננות (לחץ לצפייה או עריכה)</string>
     <string name="no_scheduled_reminders">אין כרגע תזכורות פולו-אפ מתוכננות.</string>
+    <string name="section_today">היום</string>
+    <string name="section_soon">בקרוב</string>
+    <string name="section_next_week">בשבוע הבא</string>
+    <string name="section_later">בהמשך</string>
+
     <string name="btn_cancel">בטל</string>
     <string name="btn_save">שמור</string>
     <string name="btn_close">סגור</string>
@@ -29,11 +54,12 @@
     <string name="toast_scheduled_days">נקבע פולו-אפ בעוד %1$s ב-10:00</string>
     <string name="toast_scheduled_custom">נקבע פולו-אפ מותאם אישית!</string>
     <string name="toast_quick_scheduled">נקבע פולו-אפ ל-%1$s (10:00)</string>
+    <string name="toast_number_ignored">לא יוצע שוב פולו-אפ למספר הזה</string>
     <string name="sample_contact_name">לקוח לדוגמה</string>
 
     <string name="dialog_title">קביעת פולו-אפ</string>
     <string name="dialog_msg_label">הודעת ה-Whatsapp ללקוח:</string>
-    <string name="dialog_msg_default_option">ברירת מחדל: היי, דיברנו לפני כמה ימים</string>
+    <string name="dialog_msg_default_option">ברירת מחדל: היי, חוזר אליך בהמשך לשיחה שלנו</string>
     <string name="dialog_msg_custom_option">הודעה מותאמת אישית ללקוח זה</string>
     <string name="dialog_custom_msg_hint">כתוב הודעת Whatsapp מותאמת...</string>
     <string name="dialog_note_hint">הערה אישית לעצמך (על מה דיברתם?)</string>
@@ -41,13 +67,14 @@
     <string name="btn_three_days">בעוד 3 ימים (10:00)</string>
     <string name="btn_one_week">בעוד שבוע (10:00)</string>
     <string name="btn_custom_time">בחירת תאריך ושעה מותאמים אישית</string>
+    <string name="btn_ignore_number">לא להציע שוב למספר הזה</string>
 
     <string name="edit_reminder_time">מועד תזכורת: %1$s</string>
     <string name="edit_note_label">הערה אישית:</string>
     <string name="edit_note_hint">אין הערה עדיין — כתוב כאן...</string>
     <string name="edit_msg_label">הודעת Whatsapp:</string>
 
-    <string name="default_wa_template">היי, דיברנו לפני כמה ימים</string>
+    <string name="default_wa_template">היי, חוזר אליך בהמשך לשיחה שלנו</string>
 
     <string name="ch_post_call_name">סיום שיחה - פולו-אפ</string>
     <string name="ch_post_call_desc">התראה מהירה בסיום שיחה לקביעת פולו-אפ</string>
@@ -79,4 +106,5 @@
 
     <string name="debug_call_notified">שיחה אחרונה: %1$s (%2$d שניות) — הוקפצה התראה</string>
     <string name="debug_call_filtered">שיחה אחרונה: %1$s (%2$d שניות) — סוננה (מתחת ל-%3$d שניות)</string>
+    <string name="debug_call_ignored">שיחה אחרונה: %1$s — מספר מושתק</string>
 </resources>

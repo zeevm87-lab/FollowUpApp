@@ -1,20 +1,45 @@
 <resources>
     <string name="app_name">Follow-Up for Whatsapp</string>
     <string name="subtitle_format">Offers a Whatsapp follow-up after calls (over %1$d sec)</string>
+    <string name="tab_settings">Settings</string>
+    <string name="tab_reminders">Reminders</string>
+
     <string name="status_checking">Checking permissions...</string>
     <string name="status_ready">All set! App is active in the background.</string>
     <string name="status_missing_permissions">Missing %1$d permissions to detect calls and contacts.</string>
     <string name="btn_grant_permissions">Grant required permissions</string>
     <string name="btn_battery_reliability">Battery optimization &amp; exact alarms</string>
+
     <string name="label_whatsapp_type">Which Whatsapp app do you use?</string>
     <string name="wa_regular">Regular Whatsapp</string>
     <string name="wa_business">Whatsapp Business</string>
     <string name="label_min_duration">Minimum call duration for follow-up (seconds)</string>
     <string name="hint_min_duration">Default: 25</string>
+    <string name="label_skip_days">Skip days automatically (weekends)</string>
+    <string name="skip_days_hint">Follow-ups falling on checked days will move to the next open day.</string>
+    <string name="day_sun">Sun</string>
+    <string name="day_mon">Mon</string>
+    <string name="day_tue">Tue</string>
+    <string name="day_wed">Wed</string>
+    <string name="day_thu">Thu</string>
+    <string name="day_fri">Fri</string>
+    <string name="day_sat">Sat</string>
+
+    <string name="btn_manage_ignored">Ignored numbers (%1$d)</string>
+    <string name="ignored_dialog_title">Ignored Numbers</string>
+    <string name="ignored_dialog_empty">No ignored numbers yet.</string>
+    <string name="ignored_removed_toast">Number removed from ignore list</string>
+    <string name="btn_remove">Remove</string>
+
     <string name="btn_save_settings">Save settings</string>
     <string name="btn_test_notification">Send test notification</string>
-    <string name="label_scheduled_title">Scheduled reminders (tap to view or edit note)</string>
+    <string name="label_scheduled_title">Scheduled reminders (tap to view or edit)</string>
     <string name="no_scheduled_reminders">No follow-up reminders scheduled.</string>
+    <string name="section_today">Today</string>
+    <string name="section_soon">Soon</string>
+    <string name="section_next_week">Next Week</string>
+    <string name="section_later">Later</string>
+
     <string name="btn_cancel">Cancel</string>
     <string name="btn_save">Save</string>
     <string name="btn_close">Close</string>
@@ -29,11 +54,12 @@
     <string name="toast_scheduled_days">Follow-up set in %1$s at 10:00</string>
     <string name="toast_scheduled_custom">Custom follow-up scheduled!</string>
     <string name="toast_quick_scheduled">Follow-up set for %1$s (10:00)</string>
+    <string name="toast_number_ignored">Will not suggest follow-ups for this number again</string>
     <string name="sample_contact_name">Sample Client</string>
 
     <string name="dialog_title">Schedule Follow-Up</string>
     <string name="dialog_msg_label">Whatsapp message to client:</string>
-    <string name="dialog_msg_default_option">Default: Hi, we spoke a few days ago</string>
+    <string name="dialog_msg_default_option">Default: Hi, just following up on our conversation</string>
     <string name="dialog_msg_custom_option">Custom message for this client</string>
     <string name="dialog_custom_msg_hint">Write a custom Whatsapp message...</string>
     <string name="dialog_note_hint">Personal note (what did you talk about?)</string>
@@ -41,13 +67,14 @@
     <string name="btn_three_days">In 3 days (10:00)</string>
     <string name="btn_one_week">In 1 week (10:00)</string>
     <string name="btn_custom_time">Pick custom date &amp; time</string>
+    <string name="btn_ignore_number">Do not suggest again for this number</string>
 
     <string name="edit_reminder_time">Reminder time: %1$s</string>
     <string name="edit_note_label">Personal note:</string>
     <string name="edit_note_hint">No note yet — write here...</string>
     <string name="edit_msg_label">Whatsapp message:</string>
 
-    <string name="default_wa_template">Hi, we spoke a few days ago</string>
+    <string name="default_wa_template">Hi, just following up on our conversation</string>
 
     <string name="ch_post_call_name">Post-call Follow-Up</string>
     <string name="ch_post_call_desc">Quick notification after a call to schedule a follow-up</string>
@@ -79,4 +106,5 @@
 
     <string name="debug_call_notified">Last call: %1$s (%2$d sec) — notification shown</string>
     <string name="debug_call_filtered">Last call: %1$s (%2$d sec) — filtered (under %3$d sec)</string>
+    <string name="debug_call_ignored">Last call: %1$s — ignored number</string>
 </resources>

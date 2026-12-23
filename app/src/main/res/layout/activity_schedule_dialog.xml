@@ -144,7 +144,16 @@
             android:textColor="@color/warm_primary"
             app:strokeColor="@color/warm_primary"
             app:cornerRadius="12dp"
-            android:layout_marginBottom="6dp" />
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnIgnoreNumber"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_ignore_number"
+            android:textColor="@color/status_warn_text"
+            android:layout_marginBottom="2dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancel"

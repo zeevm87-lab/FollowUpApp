@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -13,6 +14,7 @@ import android.os.PowerManager
 import android.provider.Settings
 import android.view.View
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.RadioGroup
@@ -23,7 +25,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.google.android.material.tabs.TabLayout
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -31,6 +35,9 @@ class MainActivity : AppCompatActivity() {
 
     private val REQ_PERMISSIONS = 101
 
+    private lateinit var tabLayout: TabLayout
+    private lateinit var layoutRemindersTab: LinearLayout
+    private lateinit var layoutSettingsTab: LinearLayout
     private lateinit var swipeRefresh: SwipeRefreshLayout
     private lateinit var tvSubtitle: TextView
     private lateinit var tvStatus: TextView
@@ -38,12 +45,19 @@ class MainActivity : AppCompatActivity() {
     private lateinit var rgWhatsAppApp: RadioGroup
     private lateinit var etMinDuration: EditText
     private lateinit var llScheduledList: LinearLayout
+    private lateinit var btnManageIgnored: Button
+
+    private lateinit var dayCheckBoxes: Map<Int, CheckBox>
 
     private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == PrefsManager.KEY_FOLLOWUPS || key == PrefsManager.KEY_LAST_CALL_DEBUG) {
+        if (key == PrefsManager.KEY_FOLLOWUPS ||
+            key == PrefsManager.KEY_LAST_CALL_DEBUG ||
+            key == PrefsManager.KEY_IGNORED_NUMBERS
+        ) {
             runOnUiThread {
                 refreshScheduledList()
                 updateLastCallDebug()
+                updateIgnoredButtonText()
             }
         }
     }
@@ -53,6 +67,9 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         NotificationHelper.ensureChannels(this)
 
+        tabLayout = findViewById(R.id.tabLayout)
+        layoutRemindersTab = findViewById(R.id.layoutRemindersTab)
+        layoutSettingsTab = findViewById(R.id.layoutSettingsTab)
         swipeRefresh = findViewById(R.id.swipeRefresh)
         tvSubtitle = findViewById(R.id.tvSubtitle)
         tvStatus = findViewById(R.id.tvStatus)
@@ -60,11 +77,41 @@ class MainActivity : AppCompatActivity() {
         rgWhatsAppApp = findViewById(R.id.rgWhatsAppApp)
         etMinDuration = findViewById(R.id.etMinDuration)
         llScheduledList = findViewById(R.id.llScheduledList)
+        btnManageIgnored = findViewById(R.id.btnManageIgnored)
+
+        dayCheckBoxes = mapOf(
+            Calendar.SUNDAY to findViewById(R.id.cbSun),
+            Calendar.MONDAY to findViewById(R.id.cbMon),
+            Calendar.TUESDAY to findViewById(R.id.cbTue),
+            Calendar.WEDNESDAY to findViewById(R.id.cbWed),
+            Calendar.THURSDAY to findViewById(R.id.cbThu),
+            Calendar.FRIDAY to findViewById(R.id.cbFri),
+            Calendar.SATURDAY to findViewById(R.id.cbSat)
+        )
+
+        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab?) {
+                val showReminders = (tab?.position ?: 0) == 0
+                layoutRemindersTab.visibility = if (showReminders) View.VISIBLE else View.GONE
+                layoutSettingsTab.visibility = if (showReminders) View.GONE else View.VISIBLE
+            }
+            override fun onTabUnselected(tab: TabLayout.Tab?) {}
+            override fun onTabReselected(tab: TabLayout.Tab?) {}
+        })
+
+        // Open Settings tab automatically if permissions are missing
+        val missingInit = requiredPermissions().any {
+            ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
+        }
+        if (missingInit) {
+            tabLayout.getTabAt(1)?.select()
+        }
 
         swipeRefresh.setColorSchemeColors(ContextCompat.getColor(this, R.color.warm_primary))
         swipeRefresh.setOnRefreshListener {
             updatePermissionStatus()
             updateLastCallDebug()
+            updateIgnoredButtonText()
             refreshScheduledList()
             swipeRefresh.isRefreshing = false
         }
@@ -72,6 +119,7 @@ class MainActivity : AppCompatActivity() {
         loadSettings()
         updatePermissionStatus()
         updateLastCallDebug()
+        updateIgnoredButtonText()
         refreshScheduledList()
 
         findViewById<Button>(R.id.btnPermissions).setOnClickListener {
@@ -95,7 +143,14 @@ class MainActivity : AppCompatActivity() {
             PrefsManager.setMinCallDurationSeconds(this, sec)
             updateSubtitle(sec)
 
+            val selectedSkipDays = dayCheckBoxes.filterValues { it.isChecked }.keys
+            PrefsManager.setSkipDays(this, selectedSkipDays)
+
             Toast.makeText(this, getString(R.string.toast_settings_saved), Toast.LENGTH_SHORT).show()
+        }
+
+        btnManageIgnored.setOnClickListener {
+            showIgnoredNumbersDialog()
         }
 
         findViewById<Button>(R.id.btnTestNotification).setOnClickListener {
@@ -122,11 +177,69 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         updatePermissionStatus()
         updateLastCallDebug()
+        updateIgnoredButtonText()
         refreshScheduledList()
     }
 
     private fun updateSubtitle(minSec: Int) {
         tvSubtitle.text = getString(R.string.subtitle_format, minSec)
+    }
+
+    private fun updateIgnoredButtonText() {
+        val count = PrefsManager.getIgnoredNumbers(this).size
+        btnManageIgnored.text = getString(R.string.btn_manage_ignored, count)
+    }
+
+    private fun showIgnoredNumbersDialog() {
+        val list = PrefsManager.getIgnoredNumbers(this)
+        if (list.isEmpty()) {
+            AlertDialog.Builder(this)
+                .setTitle(getString(R.string.ignored_dialog_title))
+                .setMessage(getString(R.string.ignored_dialog_empty))
+                .setPositiveButton(getString(R.string.btn_close), null)
+                .show()
+            return
+        }
+
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(40, 20, 40, 8)
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.ignored_dialog_title))
+            .setView(container)
+            .setNegativeButton(getString(R.string.btn_close), null)
+            .create()
+
+        for ((key, label) in list) {
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(4, 8, 4, 8)
+            }
+            val tv = TextView(this).apply {
+                text = label
+                setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            val btnRem = Button(this, null, com.google.android.material.R.attr.borderlessButtonStyle).apply {
+                text = getString(R.string.btn_remove)
+                setTextColor(ContextCompat.getColor(this@MainActivity, R.color.status_warn_text))
+                setOnClickListener {
+                    PrefsManager.removeIgnoredNumber(this@MainActivity, key)
+                    updateIgnoredButtonText()
+                    Toast.makeText(this@MainActivity, getString(R.string.ignored_removed_toast), Toast.LENGTH_SHORT).show()
+                    dialog.dismiss()
+                    if (PrefsManager.getIgnoredNumbers(this@MainActivity).isNotEmpty()) {
+                        showIgnoredNumbersDialog()
+                    }
+                }
+            }
+            row.addView(tv)
+            row.addView(btnRem)
+            container.addView(row)
+        }
+
+        dialog.show()
     }
 
     private fun updateLastCallDebug() {
@@ -177,6 +290,11 @@ class MainActivity : AppCompatActivity() {
         val minSec = PrefsManager.getMinCallDurationSeconds(this)
         etMinDuration.setText(minSec.toString())
         updateSubtitle(minSec)
+
+        val skipDays = PrefsManager.getSkipDays(this)
+        for ((dayConst, cb) in dayCheckBoxes) {
+            cb.isChecked = skipDays.contains(dayConst)
+        }
     }
 
     private fun requiredPermissions(): List<String> {
@@ -273,6 +391,25 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
+    private fun dayDiffFromToday(targetMillis: Long): Int {
+        val todayStart = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+
+        val targetStart = Calendar.getInstance().apply {
+            timeInMillis = targetMillis
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+
+        return ((targetStart - todayStart) / (24L * 60L * 60L * 1000L)).toInt()
+    }
+
     private fun refreshScheduledList() {
         llScheduledList.removeAllViews()
         val list = PrefsManager.getFollowUps(this)
@@ -286,41 +423,76 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        val fmt = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
+        val todayItems = mutableListOf<ScheduledFollowUp>()
+        val soonItems = mutableListOf<ScheduledFollowUp>()
+        val nextWeekItems = mutableListOf<ScheduledFollowUp>()
+        val laterItems = mutableListOf<ScheduledFollowUp>()
+
         for (item in list) {
-            val row = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                setPadding(8, 12, 8, 12)
-                isClickable = true
-                isFocusable = true
-                setOnClickListener { showEditFollowUpDialog(item) }
+            val diff = dayDiffFromToday(item.triggerAtMillis)
+            when {
+                diff <= 0 -> todayItems.add(item)
+                diff in 1..6 -> soonItems.add(item)
+                diff in 7..13 -> nextWeekItems.add(item)
+                else -> laterItems.add(item)
             }
-            val display = ContactHelper.formatDisplayTitle(item.contactName, item.phoneNumber)
-            val infoText = buildString {
-                append(display)
-                append("\n")
-                append(fmt.format(Date(item.triggerAtMillis)))
-                if (item.note.isNotBlank()) {
-                    append(" • ")
-                    append(item.note)
+        }
+
+        val sections = listOf(
+            Pair(getString(R.string.section_today), todayItems),
+            Pair(getString(R.string.section_soon), soonItems),
+            Pair(getString(R.string.section_next_week), nextWeekItems),
+            Pair(getString(R.string.section_later), laterItems)
+        )
+
+        val fmt = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
+        for ((title, items) in sections) {
+            if (items.isEmpty()) continue
+
+            val header = TextView(this).apply {
+                text = title
+                setTextColor(ContextCompat.getColor(this@MainActivity, R.color.warm_primary))
+                textSize = 13f
+                setTypeface(null, Typeface.BOLD)
+                setPadding(8, 14, 8, 6)
+            }
+            llScheduledList.addView(header)
+
+            for (item in items) {
+                val row = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    setPadding(8, 10, 8, 10)
+                    isClickable = true
+                    isFocusable = true
+                    setOnClickListener { showEditFollowUpDialog(item) }
                 }
-            }
-            val tv = TextView(this).apply {
-                text = infoText
-                setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-            }
-            val btnDel = Button(this, null, com.google.android.material.R.attr.borderlessButtonStyle).apply {
-                text = getString(R.string.btn_cancel)
-                setTextColor(ContextCompat.getColor(this@MainActivity, R.color.status_warn_text))
-                setOnClickListener {
-                    FollowUpScheduler.cancel(this@MainActivity, item.id)
-                    refreshScheduledList()
+                val display = ContactHelper.formatDisplayTitle(item.contactName, item.phoneNumber)
+                val infoText = buildString {
+                    append(display)
+                    append("\n")
+                    append(fmt.format(Date(item.triggerAtMillis)))
+                    if (item.note.isNotBlank()) {
+                        append(" • ")
+                        append(item.note)
+                    }
                 }
+                val tv = TextView(this).apply {
+                    text = infoText
+                    setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                }
+                val btnDel = Button(this, null, com.google.android.material.R.attr.borderlessButtonStyle).apply {
+                    text = getString(R.string.btn_cancel)
+                    setTextColor(ContextCompat.getColor(this@MainActivity, R.color.status_warn_text))
+                    setOnClickListener {
+                        FollowUpScheduler.cancel(this@MainActivity, item.id)
+                        refreshScheduledList()
+                    }
+                }
+                row.addView(tv)
+                row.addView(btnDel)
+                llScheduledList.addView(row)
             }
-            row.addView(tv)
-            row.addView(btnDel)
-            llScheduledList.addView(row)
         }
     }
 }

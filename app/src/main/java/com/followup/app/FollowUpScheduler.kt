@@ -9,13 +9,21 @@ import java.util.Calendar
 
 object FollowUpScheduler {
 
-    fun calcDaysAtTenAm(days: Int): Long {
+    fun calcDaysAtTenAm(context: Context, days: Int): Long {
+        val skipDays = PrefsManager.getSkipDays(context)
         val cal = Calendar.getInstance().apply {
             add(Calendar.DAY_OF_YEAR, days)
             set(Calendar.HOUR_OF_DAY, 10)
             set(Calendar.MINUTE, 0)
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
+        }
+        if (skipDays.isNotEmpty() && skipDays.size < 7) {
+            var guard = 0
+            while (skipDays.contains(cal.get(Calendar.DAY_OF_WEEK)) && guard < 7) {
+                cal.add(Calendar.DAY_OF_YEAR, 1)
+                guard++
+            }
         }
         return cal.timeInMillis
     }

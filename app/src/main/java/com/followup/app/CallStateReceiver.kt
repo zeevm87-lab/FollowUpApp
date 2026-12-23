@@ -57,19 +57,7 @@ class CallStateReceiver : BroadcastReceiver() {
 
             if (savedNumber.isNotBlank()) {
                 PrefsManager.setLastPostCallNotifTime(context, now)
-                if (measuredSec >= minSec) {
-                    val contactName = ContactHelper.getContactName(context, savedNumber)
-                    NotificationHelper.showPostCallNotification(context, savedNumber, contactName)
-                    PrefsManager.setLastCallDebug(
-                        context,
-                        context.getString(R.string.debug_call_notified, savedNumber, measuredSec)
-                    )
-                } else {
-                    PrefsManager.setLastCallDebug(
-                        context,
-                        context.getString(R.string.debug_call_filtered, savedNumber, measuredSec, minSec)
-                    )
-                }
+                handleEndedCall(context, savedNumber, measuredSec, minSec)
                 return
             }
 
@@ -81,24 +69,36 @@ class CallStateReceiver : BroadcastReceiver() {
                         val number = lastCall.first
                         val effectiveDuration = maxOf(lastCall.second, measuredSec)
                         PrefsManager.setLastPostCallNotifTime(context, System.currentTimeMillis())
-                        if (effectiveDuration >= minSec) {
-                            val contactName = ContactHelper.getContactName(context, number)
-                            NotificationHelper.showPostCallNotification(context, number, contactName)
-                            PrefsManager.setLastCallDebug(
-                                context,
-                                context.getString(R.string.debug_call_notified, number, effectiveDuration)
-                            )
-                        } else {
-                            PrefsManager.setLastCallDebug(
-                                context,
-                                context.getString(R.string.debug_call_filtered, number, effectiveDuration, minSec)
-                            )
-                        }
+                        handleEndedCall(context, number, effectiveDuration, minSec)
                     }
                 } finally {
                     pendingResult.finish()
                 }
             }, 800)
+        }
+    }
+
+    private fun handleEndedCall(context: Context, number: String, durationSec: Long, minSec: Long) {
+        if (PrefsManager.isNumberIgnored(context, number)) {
+            PrefsManager.setLastCallDebug(
+                context,
+                context.getString(R.string.debug_call_ignored, number)
+            )
+            return
+        }
+
+        if (durationSec >= minSec) {
+            val contactName = ContactHelper.getContactName(context, number)
+            NotificationHelper.showPostCallNotification(context, number, contactName)
+            PrefsManager.setLastCallDebug(
+                context,
+                context.getString(R.string.debug_call_notified, number, durationSec)
+            )
+        } else {
+            PrefsManager.setLastCallDebug(
+                context,
+                context.getString(R.string.debug_call_filtered, number, durationSec, minSec)
+            )
         }
     }
 

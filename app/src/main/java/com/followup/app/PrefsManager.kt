@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Calendar
 
 data class ScheduledFollowUp(
     val id: Int,
@@ -25,6 +26,8 @@ object PrefsManager {
     const val KEY_LAST_CALL_DEBUG = "last_call_debug"
     private const val KEY_ACTIVE_CALL_NUMBER = "active_call_number"
     private const val KEY_LAST_POST_CALL_NOTIF_TIME = "last_post_call_notif_time"
+    const val KEY_IGNORED_NUMBERS = "ignored_numbers"
+    private const val KEY_SKIP_DAYS = "skip_days_of_week"
 
     const val WA_REGULAR = "com.whatsapp"
     const val WA_BUSINESS = "com.whatsapp.w4b"
@@ -49,6 +52,69 @@ object PrefsManager {
 
     fun setMinCallDurationSeconds(context: Context, seconds: Int) {
         getPrefs(context).edit().putInt(KEY_MIN_DURATION, seconds.coerceAtLeast(0)).apply()
+    }
+
+    fun normalizePhoneKey(raw: String): String {
+        val digits = raw.filter { it.isDigit() }
+        return if (digits.length >= 9) digits.takeLast(9) else digits
+    }
+
+    fun getIgnoredNumbers(context: Context): List<Pair<String, String>> {
+        val raw = getPrefs(context).getString(KEY_IGNORED_NUMBERS, "[]") ?: "[]"
+        val arr = JSONArray(raw)
+        val result = mutableListOf<Pair<String, String>>()
+        for (i in 0 until arr.length()) {
+            val obj = arr.getJSONObject(i)
+            result.add(Pair(obj.getString("key"), obj.optString("label", obj.getString("key"))))
+        }
+        return result
+    }
+
+    fun isNumberIgnored(context: Context, phoneNumber: String): Boolean {
+        val key = normalizePhoneKey(phoneNumber)
+        if (key.isBlank()) return false
+        return getIgnoredNumbers(context).any { it.first == key }
+    }
+
+    fun addIgnoredNumber(context: Context, phoneNumber: String, displayLabel: String) {
+        val key = normalizePhoneKey(phoneNumber)
+        if (key.isBlank()) return
+        val list = getIgnoredNumbers(context).toMutableList()
+        if (list.none { it.first == key }) {
+            list.add(Pair(key, displayLabel.ifBlank { phoneNumber }))
+            persistIgnoredNumbers(context, list)
+        }
+    }
+
+    fun removeIgnoredNumber(context: Context, key: String) {
+        val list = getIgnoredNumbers(context).filter { it.first != key }
+        persistIgnoredNumbers(context, list)
+    }
+
+    private fun persistIgnoredNumbers(context: Context, list: List<Pair<String, String>>) {
+        val arr = JSONArray()
+        for ((k, label) in list) {
+            arr.put(JSONObject().apply {
+                put("key", k)
+                put("label", label)
+            })
+        }
+        getPrefs(context).edit().putString(KEY_IGNORED_NUMBERS, arr.toString()).apply()
+    }
+
+    fun getSkipDays(context: Context): Set<Int> {
+        val prefs = getPrefs(context)
+        if (!prefs.contains(KEY_SKIP_DAYS)) {
+            return setOf(Calendar.SATURDAY)
+        }
+        val raw = prefs.getString(KEY_SKIP_DAYS, "") ?: ""
+        if (raw.isBlank()) return emptySet()
+        return raw.split(",").mapNotNull { it.trim().toIntOrNull() }.toSet()
+    }
+
+    fun setSkipDays(context: Context, days: Set<Int>) {
+        val encoded = days.sorted().joinToString(",")
+        getPrefs(context).edit().putString(KEY_SKIP_DAYS, encoded).apply()
     }
 
     fun getLastCallState(context: Context): String =
