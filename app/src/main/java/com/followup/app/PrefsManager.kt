@@ -23,7 +23,8 @@ object PrefsManager {
     private const val KEY_LAST_CALL_STATE = "last_call_state"
     private const val KEY_CALL_START_TIME = "call_start_time"
     const val KEY_LAST_CALL_DEBUG = "last_call_debug"
-    private const val KEY_LAST_NOTIFIED_CALL_DATE = "last_notified_call_date"
+    private const val KEY_ACTIVE_CALL_NUMBER = "active_call_number"
+    private const val KEY_LAST_POST_CALL_NOTIF_TIME = "last_post_call_notif_time"
 
     const val WA_REGULAR = "com.whatsapp"
     const val WA_BUSINESS = "com.whatsapp.w4b"
@@ -69,11 +70,18 @@ object PrefsManager {
         getPrefs(context).edit().putString(KEY_LAST_CALL_DEBUG, info).apply()
     }
 
-    fun getLastNotifiedCallDate(context: Context): Long =
-        getPrefs(context).getLong(KEY_LAST_NOTIFIED_CALL_DATE, 0L)
+    fun getActiveCallNumber(context: Context): String =
+        getPrefs(context).getString(KEY_ACTIVE_CALL_NUMBER, "") ?: ""
 
-    fun setLastNotifiedCallDate(context: Context, callDate: Long) {
-        getPrefs(context).edit().putLong(KEY_LAST_NOTIFIED_CALL_DATE, callDate).commit()
+    fun setActiveCallNumber(context: Context, number: String) {
+        getPrefs(context).edit().putString(KEY_ACTIVE_CALL_NUMBER, number).commit()
+    }
+
+    fun getLastPostCallNotifTime(context: Context): Long =
+        getPrefs(context).getLong(KEY_LAST_POST_CALL_NOTIF_TIME, 0L)
+
+    fun setLastPostCallNotifTime(context: Context, millis: Long) {
+        getPrefs(context).edit().putLong(KEY_LAST_POST_CALL_NOTIF_TIME, millis).commit()
     }
 
     fun saveFollowUp(context: Context, item: ScheduledFollowUp) {
