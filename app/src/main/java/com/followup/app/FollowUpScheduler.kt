@@ -26,13 +26,19 @@ object FollowUpScheduler {
         contactName: String,
         triggerAtMillis: Long,
         delayLabel: String,
-        note: String
+        note: String,
+        message: String = PrefsManager.DEFAULT_TEMPLATE
     ): ScheduledFollowUp {
         val id = (System.currentTimeMillis() % Int.MAX_VALUE).toInt()
-        val item = ScheduledFollowUp(id, phoneNumber, contactName, triggerAtMillis, delayLabel, note)
+        val item = ScheduledFollowUp(id, phoneNumber, contactName, triggerAtMillis, delayLabel, note, message)
         PrefsManager.saveFollowUp(context, item)
         setAlarm(context, item)
         return item
+    }
+
+    fun update(context: Context, item: ScheduledFollowUp) {
+        PrefsManager.saveFollowUp(context, item)
+        setAlarm(context, item)
     }
 
     fun setAlarm(context: Context, item: ScheduledFollowUp) {
@@ -43,6 +49,7 @@ object FollowUpScheduler {
             putExtra("contact_name", item.contactName)
             putExtra("label", item.delayLabel)
             putExtra("note", item.note)
+            putExtra("message", item.message)
         }
         val pendingIntent = PendingIntent.getBroadcast(
             context,

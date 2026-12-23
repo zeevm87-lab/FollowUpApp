@@ -10,42 +10,25 @@ data class ScheduledFollowUp(
     val contactName: String,
     val triggerAtMillis: Long,
     val delayLabel: String,
-    val note: String
+    val note: String,
+    val message: String = PrefsManager.DEFAULT_TEMPLATE
 )
 
 object PrefsManager {
     private const val PREFS_NAME = "followup_prefs"
-    private const val KEY_MODE = "message_mode"
-    private const val KEY_CUSTOM_MSG = "custom_message"
     private const val KEY_WA_APP = "whatsapp_app"
+    private const val KEY_MIN_DURATION = "min_call_duration_sec"
     private const val KEY_FOLLOWUPS = "scheduled_followups"
     private const val KEY_LAST_CALL_STATE = "last_call_state"
-
-    const val MODE_DEFAULT = "default"
-    const val MODE_CUSTOM = "custom"
-    const val MODE_EMPTY = "empty"
 
     const val WA_REGULAR = "com.whatsapp"
     const val WA_BUSINESS = "com.whatsapp.w4b"
 
     const val DEFAULT_TEMPLATE = "היי, דיברנו לפני כמה ימים"
+    const val DEFAULT_MIN_DURATION_SEC = 25
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-
-    fun getMessageMode(context: Context): String =
-        prefs(context).getString(KEY_MODE, MODE_DEFAULT) ?: MODE_DEFAULT
-
-    fun setMessageMode(context: Context, mode: String) {
-        prefs(context).edit().putString(KEY_MODE, mode).apply()
-    }
-
-    fun getCustomMessage(context: Context): String =
-        prefs(context).getString(KEY_CUSTOM_MSG, DEFAULT_TEMPLATE) ?: DEFAULT_TEMPLATE
-
-    fun setCustomMessage(context: Context, msg: String) {
-        prefs(context).edit().putString(KEY_CUSTOM_MSG, msg).apply()
-    }
 
     fun getWhatsAppPackage(context: Context): String =
         prefs(context).getString(KEY_WA_APP, WA_REGULAR) ?: WA_REGULAR
@@ -54,19 +37,18 @@ object PrefsManager {
         prefs(context).edit().putString(KEY_WA_APP, pkg).apply()
     }
 
+    fun getMinCallDurationSeconds(context: Context): Int =
+        prefs(context).getInt(KEY_MIN_DURATION, DEFAULT_MIN_DURATION_SEC)
+
+    fun setMinCallDurationSeconds(context: Context, seconds: Int) {
+        prefs(context).edit().putInt(KEY_MIN_DURATION, seconds.coerceAtLeast(0)).apply()
+    }
+
     fun getLastCallState(context: Context): String =
         prefs(context).getString(KEY_LAST_CALL_STATE, "IDLE") ?: "IDLE"
 
     fun setLastCallState(context: Context, state: String) {
         prefs(context).edit().putString(KEY_LAST_CALL_STATE, state).apply()
-    }
-
-    fun buildWhatsAppMessage(context: Context): String? {
-        return when (getMessageMode(context)) {
-            MODE_EMPTY -> null
-            MODE_CUSTOM -> getCustomMessage(context)
-            else -> DEFAULT_TEMPLATE
-        }
     }
 
     fun saveFollowUp(context: Context, item: ScheduledFollowUp) {
@@ -94,7 +76,8 @@ object PrefsManager {
                     contactName = obj.optString("contactName", ""),
                     triggerAtMillis = obj.getLong("triggerAtMillis"),
                     delayLabel = obj.optString("delayLabel", ""),
-                    note = obj.optString("note", "")
+                    note = obj.optString("note", ""),
+                    message = obj.optString("message", DEFAULT_TEMPLATE)
                 )
             )
         }
@@ -111,6 +94,7 @@ object PrefsManager {
                 put("triggerAtMillis", item.triggerAtMillis)
                 put("delayLabel", item.delayLabel)
                 put("note", item.note)
+                put("message", item.message)
             }
             arr.put(obj)
         }

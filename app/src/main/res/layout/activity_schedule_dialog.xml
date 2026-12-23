@@ -1,97 +1,157 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="22dp"
-    android:minWidth="310dp"
     android:background="@drawable/bg_dialog_rounded">
 
-    <TextView
-        android:id="@+id/tvDialogTitle"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="קביעת פולו-אפ"
-        android:textColor="@color/text_primary"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="4dp" />
+        android:orientation="vertical"
+        android:padding="22dp"
+        android:minWidth="310dp">
 
-    <TextView
-        android:id="@+id/tvDialogContact"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="050-0000000"
-        android:textColor="@color/text_secondary"
-        android:textSize="15sp"
-        android:layout_marginBottom="14dp" />
-
-    <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="14dp"
-        app:boxBackgroundColor="@color/card_surface"
-        app:boxCornerRadiusTopStart="12dp"
-        app:boxCornerRadiusTopEnd="12dp"
-        app:boxCornerRadiusBottomStart="12dp"
-        app:boxCornerRadiusBottomEnd="12dp"
-        app:boxStrokeColor="@color/warm_primary">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etNote"
+        <TextView
+            android:id="@+id/tvDialogTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="הערה קצרה לתזכורת (אופציונלי)"
-            android:maxLines="2"
-            android:textColor="@color/text_primary" />
-    </com.google.android.material.textfield.TextInputLayout>
+            android:text="קביעת פולו-אפ"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnOneDay"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="מחר ב-10:00"
-        app:cornerRadius="12dp"
-        app:backgroundTint="@color/warm_primary"
-        android:layout_marginBottom="8dp" />
+        <TextView
+            android:id="@+id/tvDialogContact"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="050-0000000"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp"
+            android:layout_marginBottom="12dp" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnThreeDays"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="בעוד 3 ימים (10:00)"
-        app:cornerRadius="12dp"
-        app:backgroundTint="@color/warm_primary"
-        android:layout_marginBottom="8dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="הודעת ה-Whatsapp ללקוח:"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnOneWeek"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="בעוד שבוע (10:00)"
-        app:cornerRadius="12dp"
-        app:backgroundTint="@color/warm_primary"
-        android:layout_marginBottom="8dp" />
+        <RadioGroup
+            android:id="@+id/rgDialogMsgMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnCustomTime"
-        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="בחירת תאריך ושעה מותאמים אישית"
-        android:textColor="@color/warm_primary"
-        app:strokeColor="@color/warm_primary"
-        app:cornerRadius="12dp"
-        android:layout_marginBottom="6dp" />
+            <RadioButton
+                android:id="@+id/rbDialogDefault"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:textColor="@color/text_primary"
+                android:text="ברירת מחדל: היי, דיברנו לפני כמה ימים" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnCancel"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="ביטול"
-        android:textColor="@color/text_secondary" />
+            <RadioButton
+                android:id="@+id/rbDialogCustom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:text="הודעה מותאמת אישית ללקוח זה" />
+        </RadioGroup>
 
-</LinearLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilDialogCustomMsg"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginBottom="10dp"
+            app:boxBackgroundColor="@color/card_surface"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxStrokeColor="@color/warm_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etDialogCustomMsg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="כתוב הודעת Whatsapp מותאמת..."
+                android:minLines="2"
+                android:gravity="top|start"
+                android:textColor="@color/text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            app:boxBackgroundColor="@color/card_surface"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxStrokeColor="@color/warm_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="הערה אישית לעצמך (על מה דיברתם?)"
+                android:maxLines="2"
+                android:textColor="@color/text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOneDay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="מחר ב-10:00"
+            app:cornerRadius="12dp"
+            app:backgroundTint="@color/warm_primary"
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnThreeDays"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="בעוד 3 ימים (10:00)"
+            app:cornerRadius="12dp"
+            app:backgroundTint="@color/warm_primary"
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOneWeek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="בעוד שבוע (10:00)"
+            app:cornerRadius="12dp"
+            app:backgroundTint="@color/warm_primary"
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCustomTime"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="בחירת תאריך ושעה מותאמים אישית"
+            android:textColor="@color/warm_primary"
+            app:strokeColor="@color/warm_primary"
+            app:cornerRadius="12dp"
+            android:layout_marginBottom="6dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancel"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ביטול"
+            android:textColor="@color/text_secondary" />
+
+    </LinearLayout>
+</ScrollView>

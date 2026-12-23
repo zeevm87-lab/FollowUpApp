@@ -6,16 +6,22 @@ import android.app.TimePickerDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.google.android.material.textfield.TextInputLayout
 import java.util.Calendar
 
 class ScheduleDialogActivity : AppCompatActivity() {
 
+    private lateinit var rgDialogMsgMode: RadioGroup
+    private lateinit var tilDialogCustomMsg: TextInputLayout
+    private lateinit var etDialogCustomMsg: EditText
     private lateinit var etNote: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,7 +37,16 @@ class ScheduleDialogActivity : AppCompatActivity() {
             nm.cancel(notifId)
         }
 
+        rgDialogMsgMode = findViewById(R.id.rgDialogMsgMode)
+        tilDialogCustomMsg = findViewById(R.id.tilDialogCustomMsg)
+        etDialogCustomMsg = findViewById(R.id.etDialogCustomMsg)
         etNote = findViewById(R.id.etNote)
+
+        etDialogCustomMsg.setText(PrefsManager.DEFAULT_TEMPLATE)
+        rgDialogMsgMode.setOnCheckedChangeListener { _, checkedId ->
+            tilDialogCustomMsg.visibility = if (checkedId == R.id.rbDialogCustom) View.VISIBLE else View.GONE
+        }
+
         findViewById<TextView>(R.id.tvDialogContact).text =
             ContactHelper.formatDisplayTitle(contactName, phone)
 
@@ -52,10 +67,19 @@ class ScheduleDialogActivity : AppCompatActivity() {
         }
     }
 
+    private fun getChosenMessage(): String {
+        return if (rgDialogMsgMode.checkedRadioButtonId == R.id.rbDialogCustom) {
+            etDialogCustomMsg.text?.toString()?.trim().orEmpty().ifBlank { PrefsManager.DEFAULT_TEMPLATE }
+        } else {
+            PrefsManager.DEFAULT_TEMPLATE
+        }
+    }
+
     private fun scheduleDays(phone: String, contactName: String, days: Int, label: String) {
         val note = etNote.text?.toString()?.trim() ?: ""
+        val msg = getChosenMessage()
         val triggerAt = FollowUpScheduler.calcDaysAtTenAm(days)
-        FollowUpScheduler.schedule(this, phone, contactName, triggerAt, label, note)
+        FollowUpScheduler.schedule(this, phone, contactName, triggerAt, label, note, msg)
         Toast.makeText(this, "נקבע פולו-אפ בעוד $label ב-10:00", Toast.LENGTH_SHORT).show()
         finish()
     }
@@ -88,7 +112,8 @@ class ScheduleDialogActivity : AppCompatActivity() {
                             else -> "$days ימים"
                         }
                         val note = etNote.text?.toString()?.trim() ?: ""
-                        FollowUpScheduler.schedule(this, phone, contactName, target.timeInMillis, label, note)
+                        val msg = getChosenMessage()
+                        FollowUpScheduler.schedule(this, phone, contactName, target.timeInMillis, label, note, msg)
                         Toast.makeText(this, "נקבע פולו-אפ מותאם אישית!", Toast.LENGTH_SHORT).show()
                         finish()
                     },

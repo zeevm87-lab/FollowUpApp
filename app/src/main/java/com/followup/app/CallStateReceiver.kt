@@ -12,9 +12,6 @@ import android.telephony.TelephonyManager
 import androidx.core.content.ContextCompat
 
 class CallStateReceiver : BroadcastReceiver() {
-    companion object {
-        private const val MIN_CALL_DURATION_SECONDS = 25L
-    }
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != TelephonyManager.ACTION_PHONE_STATE_CHANGED) return
@@ -30,8 +27,9 @@ class CallStateReceiver : BroadcastReceiver() {
             val pendingResult = goAsync()
             Handler(Looper.getMainLooper()).postDelayed({
                 try {
+                    val minSec = PrefsManager.getMinCallDurationSeconds(context).toLong()
                     val lastCall = getLastCallInfo(context)
-                    if (lastCall != null && lastCall.second > MIN_CALL_DURATION_SECONDS) {
+                    if (lastCall != null && lastCall.second >= minSec) {
                         val number = lastCall.first
                         val contactName = ContactHelper.getContactName(context, number)
                         NotificationHelper.showPostCallNotification(context, number, contactName)

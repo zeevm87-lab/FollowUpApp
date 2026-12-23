@@ -60,7 +60,7 @@ object NotificationHelper {
         val builder = NotificationCompat.Builder(context, CHANNEL_POST_CALL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle("פולו-אפ עם $display")
-            .setContentText("בחר זמן (10:00) או לחץ להוספת הערה / זמן מותאם")
+            .setContentText("בחר זמן (10:00) או לחץ להתאמת הודעה והערה")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setContentIntent(contentPendingIntent)
@@ -102,11 +102,12 @@ object NotificationHelper {
         phoneNumber: String,
         contactName: String,
         delayLabel: String,
-        note: String
+        note: String,
+        message: String
     ) {
         ensureChannels(context)
 
-        val waUrl = buildWhatsAppUrl(context, phoneNumber)
+        val waUrl = buildWhatsAppUrl(phoneNumber, message)
         val waIntent = Intent(Intent.ACTION_VIEW, Uri.parse(waUrl)).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
             val preferredPkg = PrefsManager.getWhatsAppPackage(context)
@@ -132,7 +133,7 @@ object NotificationHelper {
         val builder = NotificationCompat.Builder(context, CHANNEL_REMINDER)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle("זמן לפולו-אפ: $display")
-            .setContentText(if (note.isNotBlank()) "הערה: $note" else "לחץ לפתיחת הWhatsapp")
+            .setContentText(if (note.isNotBlank()) "הערה: $note" else "לחץ לפתיחת ה-Whatsapp")
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
@@ -160,14 +161,10 @@ object NotificationHelper {
         }
     }
 
-    private fun buildWhatsAppUrl(context: Context, phoneNumber: String): String {
+    private fun buildWhatsAppUrl(phoneNumber: String, message: String): String {
         val formattedPhone = formatIsraeliNumberForWhatsApp(phoneNumber)
-        val message = PrefsManager.buildWhatsAppMessage(context)
-        return if (message.isNullOrBlank()) {
-            "https://wa.me/$formattedPhone"
-        } else {
-            val encoded = URLEncoder.encode(message, "UTF-8")
-            "https://wa.me/$formattedPhone?text=$encoded"
-        }
+        val finalMsg = message.ifBlank { PrefsManager.DEFAULT_TEMPLATE }
+        val encoded = URLEncoder.encode(finalMsg, "UTF-8")
+        return "https://wa.me/$formattedPhone?text=$encoded"
     }
 }

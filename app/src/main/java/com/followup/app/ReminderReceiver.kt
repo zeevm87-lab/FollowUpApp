@@ -11,8 +11,9 @@ class ReminderReceiver : BroadcastReceiver() {
         val contactName = intent.getStringExtra("contact_name") ?: ""
         val label = intent.getStringExtra("label") ?: ""
         val note = intent.getStringExtra("note") ?: ""
+        val message = intent.getStringExtra("message") ?: PrefsManager.DEFAULT_TEMPLATE
 
-        NotificationHelper.showFollowUpReminder(context, id, phone, contactName, label, note)
+        NotificationHelper.showFollowUpReminder(context, id, phone, contactName, label, note, message)
         PrefsManager.removeFollowUp(context, id)
     }
 }

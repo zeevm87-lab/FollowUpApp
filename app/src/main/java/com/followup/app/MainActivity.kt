@@ -10,17 +10,16 @@ import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
-import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import com.google.android.material.textfield.TextInputLayout
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -29,11 +28,10 @@ class MainActivity : AppCompatActivity() {
 
     private val REQ_PERMISSIONS = 101
 
+    private lateinit var tvSubtitle: TextView
     private lateinit var tvStatus: TextView
-    private lateinit var rgMessageMode: RadioGroup
-    private lateinit var tilCustomMessage: TextInputLayout
-    private lateinit var etCustomMessage: EditText
     private lateinit var rgWhatsAppApp: RadioGroup
+    private lateinit var etMinDuration: EditText
     private lateinit var llScheduledList: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,11 +39,10 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         NotificationHelper.ensureChannels(this)
 
+        tvSubtitle = findViewById(R.id.tvSubtitle)
         tvStatus = findViewById(R.id.tvStatus)
-        rgMessageMode = findViewById(R.id.rgMessageMode)
-        tilCustomMessage = findViewById(R.id.tilCustomMessage)
-        etCustomMessage = findViewById(R.id.etCustomMessage)
         rgWhatsAppApp = findViewById(R.id.rgWhatsAppApp)
+        etMinDuration = findViewById(R.id.etMinDuration)
         llScheduledList = findViewById(R.id.llScheduledList)
 
         loadSettings()
@@ -60,25 +57,18 @@ class MainActivity : AppCompatActivity() {
             openBackgroundReliabilitySettings()
         }
 
-        rgMessageMode.setOnCheckedChangeListener { _, checkedId ->
-            tilCustomMessage.visibility = if (checkedId == R.id.rbCustom) View.VISIBLE else View.GONE
-        }
-
         findViewById<Button>(R.id.btnSaveSettings).setOnClickListener {
-            val mode = when (rgMessageMode.checkedRadioButtonId) {
-                R.id.rbCustom -> PrefsManager.MODE_CUSTOM
-                R.id.rbEmpty -> PrefsManager.MODE_EMPTY
-                else -> PrefsManager.MODE_DEFAULT
-            }
-            PrefsManager.setMessageMode(this, mode)
-            PrefsManager.setCustomMessage(this, etCustomMessage.text?.toString() ?: "")
-
             val waPkg = if (rgWhatsAppApp.checkedRadioButtonId == R.id.rbWaBusiness) {
                 PrefsManager.WA_BUSINESS
             } else {
                 PrefsManager.WA_REGULAR
             }
             PrefsManager.setWhatsAppPackage(this, waPkg)
+
+            val sec = etMinDuration.text?.toString()?.trim()?.toIntOrNull()
+                ?: PrefsManager.DEFAULT_MIN_DURATION_SEC
+            PrefsManager.setMinCallDurationSeconds(this, sec)
+            updateSubtitle(sec)
 
             Toast.makeText(this, "ההגדרות נשמרו", Toast.LENGTH_SHORT).show()
         }
@@ -93,6 +83,10 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         updatePermissionStatus()
         refreshScheduledList()
+    }
+
+    private fun updateSubtitle(minSec: Int) {
+        tvSubtitle.text = "יציע לך לעשות פולו אפ Whatsapp לשיחות (מעל $minSec שניות)"
     }
 
     private fun openBackgroundReliabilitySettings() {
@@ -124,27 +118,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun loadSettings() {
-        when (PrefsManager.getMessageMode(this)) {
-            PrefsManager.MODE_CUSTOM -> {
-                rgMessageMode.check(R.id.rbCustom)
-                tilCustomMessage.visibility = View.VISIBLE
-            }
-            PrefsManager.MODE_EMPTY -> {
-                rgMessageMode.check(R.id.rbEmpty)
-                tilCustomMessage.visibility = View.GONE
-            }
-            else -> {
-                rgMessageMode.check(R.id.rbDefault)
-                tilCustomMessage.visibility = View.GONE
-            }
-        }
-        etCustomMessage.setText(PrefsManager.getCustomMessage(this))
-
         if (PrefsManager.getWhatsAppPackage(this) == PrefsManager.WA_BUSINESS) {
             rgWhatsAppApp.check(R.id.rbWaBusiness)
         } else {
             rgWhatsAppApp.check(R.id.rbWaRegular)
         }
+
+        val minSec = PrefsManager.getMinCallDurationSeconds(this)
+        etMinDuration.setText(minSec.toString())
+        updateSubtitle(minSec)
     }
 
     private fun requiredPermissions(): List<String> {
@@ -183,6 +165,63 @@ class MainActivity : AppCompatActivity() {
         updatePermissionStatus()
     }
 
+    private fun showEditFollowUpDialog(item: ScheduledFollowUp) {
+        val display = ContactHelper.formatDisplayTitle(item.contactName, item.phoneNumber)
+        val fmt = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
+
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(48, 24, 48, 8)
+        }
+
+        val tvTime = TextView(this).apply {
+            text = "מועד תזכורת: ${fmt.format(Date(item.triggerAtMillis))}"
+            setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_secondary))
+            setPadding(0, 0, 0, 20)
+        }
+
+        val tvNoteLabel = TextView(this).apply {
+            text = "הערה אישית:"
+            setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
+        }
+        val etEditNote = EditText(this).apply {
+            setText(item.note)
+            hint = "אין הערה עדיין — כתוב כאן..."
+        }
+
+        val tvMsgLabel = TextView(this).apply {
+            text = "הודעת Whatsapp:"
+            setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
+            setPadding(0, 20, 0, 0)
+        }
+        val etEditMsg = EditText(this).apply {
+            setText(item.message)
+            hint = PrefsManager.DEFAULT_TEMPLATE
+        }
+
+        container.addView(tvTime)
+        container.addView(tvNoteLabel)
+        container.addView(etEditNote)
+        container.addView(tvMsgLabel)
+        container.addView(etEditMsg)
+
+        AlertDialog.Builder(this)
+            .setTitle(display)
+            .setView(container)
+            .setPositiveButton("שמור") { _, _ ->
+                val updated = item.copy(
+                    note = etEditNote.text?.toString()?.trim() ?: "",
+                    message = etEditMsg.text?.toString()?.trim().orEmpty()
+                        .ifBlank { PrefsManager.DEFAULT_TEMPLATE }
+                )
+                FollowUpScheduler.update(this, updated)
+                refreshScheduledList()
+                Toast.makeText(this, "התזכורת עודכנה", Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton("סגור", null)
+            .show()
+    }
+
     private fun refreshScheduledList() {
         llScheduledList.removeAllViews()
         val list = PrefsManager.getFollowUps(this)
@@ -200,7 +239,10 @@ class MainActivity : AppCompatActivity() {
         for (item in list) {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
-                setPadding(4, 10, 4, 10)
+                setPadding(8, 12, 8, 12)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { showEditFollowUpDialog(item) }
             }
             val display = ContactHelper.formatDisplayTitle(item.contactName, item.phoneNumber)
             val infoText = buildString {
