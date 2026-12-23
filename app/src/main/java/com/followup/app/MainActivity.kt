@@ -193,6 +193,7 @@ class MainActivity : AppCompatActivity() {
         }
         if (missing.isEmpty()) {
             tvStatus.text = "הכל מוכן! האפליקציה פעילה ברקע."
+            CallMonitorService.start(this)
         } else {
             tvStatus.text = "חסרות ${missing.size} הרשאות כדי לזהות שיחות ואנשי קשר."
         }

@@ -14,6 +14,7 @@ import java.net.URLEncoder
 object NotificationHelper {
     const val CHANNEL_POST_CALL = "post_call_channel"
     const val CHANNEL_REMINDER = "followup_reminder_channel"
+    const val CHANNEL_SERVICE = "call_monitor_service_channel"
 
     fun ensureChannels(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -34,9 +35,42 @@ object NotificationHelper {
                 description = "תזכורת לשליחת הודעת Whatsapp"
             }
 
+            val serviceCh = NotificationChannel(
+                CHANNEL_SERVICE,
+                "שירות פעיל ברקע",
+                NotificationManager.IMPORTANCE_MIN
+            ).apply {
+                description = "שומר על זיהוי שיחות פעיל גם כשהאפליקציה סגורה"
+                setShowBadge(false)
+            }
+
             nm.createNotificationChannel(postCall)
             nm.createNotificationChannel(reminder)
+            nm.createNotificationChannel(serviceCh)
         }
+    }
+
+
+    fun buildServiceNotification(context: Context): android.app.Notification {
+        ensureChannels(context)
+        val openIntent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val pi = PendingIntent.getActivity(
+            context,
+            0,
+            openIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        return NotificationCompat.Builder(context, CHANNEL_SERVICE)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle("פולו אפ ל-Whatsapp פעיל ברקע")
+            .setContentText("ממתין לסיום שיחה")
+            .setPriority(NotificationCompat.PRIORITY_MIN)
+            .setOngoing(true)
+            .setSilent(true)
+            .setContentIntent(pi)
+            .build()
     }
 
     fun showPostCallNotification(context: Context, phoneNumber: String, contactName: String) {
