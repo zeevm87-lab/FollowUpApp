@@ -1,20 +1,29 @@
 <resources>
     <style name="Theme.FollowUpApp" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="colorPrimary">@color/warm_primary</item>
-        <item name="colorPrimaryVariant">@color/warm_primary_dark</item>
+        <item name="colorPrimary">@color/ledger_signal</item>
+        <item name="colorPrimaryVariant">@color/ledger_signal_dark</item>
         <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorSecondary">@color/warm_secondary</item>
+        <item name="colorSecondary">@color/ledger_ink</item>
         <item name="colorOnSecondary">#FFFFFF</item>
-        <item name="android:statusBarColor">@color/cream_bg</item>
+        <item name="android:statusBarColor">@color/ledger_paper</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowBackground">@color/cream_bg</item>
+        <item name="android:windowBackground">@color/ledger_paper</item>
+        <item name="android:fontFamily">sans-serif</item>
     </style>
 
     <style name="Theme.FollowUpApp.Dialog" parent="Theme.MaterialComponents.Light.Dialog">
-        <item name="colorPrimary">@color/warm_primary</item>
+        <item name="colorPrimary">@color/ledger_signal</item>
         <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorSecondary">@color/warm_secondary</item>
+        <item name="colorSecondary">@color/ledger_ink</item>
         <item name="windowNoTitle">true</item>
         <item name="android:windowBackground">@drawable/bg_dialog_rounded</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="LedgerTabText" parent="TextAppearance.Design.Tab">
+        <item name="textAllCaps">false</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 </resources>

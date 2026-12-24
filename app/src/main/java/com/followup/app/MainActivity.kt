@@ -446,52 +446,97 @@ class MainActivity : AppCompatActivity() {
         )
 
         val fmt = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
+        val lineColor = ContextCompat.getColor(this, R.color.ledger_line)
+        val inkColor = ContextCompat.getColor(this, R.color.ledger_ink)
+        val slateColor = ContextCompat.getColor(this, R.color.ledger_slate)
+        val signalColor = ContextCompat.getColor(this, R.color.ledger_signal)
+        val dangerColor = ContextCompat.getColor(this, R.color.ledger_danger)
+
+        var sectionIndex = 0
         for ((title, items) in sections) {
             if (items.isEmpty()) continue
 
+            if (sectionIndex > 0) {
+                val secDivider = View(this).apply {
+                    layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 2).apply {
+                        topMargin = 8
+                    }
+                    setBackgroundColor(lineColor)
+                }
+                llScheduledList.addView(secDivider)
+            }
+            sectionIndex++
+
             val header = TextView(this).apply {
                 text = title
-                setTextColor(ContextCompat.getColor(this@MainActivity, R.color.warm_primary))
-                textSize = 13f
+                setTextColor(signalColor)
+                textSize = 12.5f
                 setTypeface(null, Typeface.BOLD)
-                setPadding(8, 14, 8, 6)
+                setPadding(4, 18, 4, 8)
             }
             llScheduledList.addView(header)
 
-            for (item in items) {
+            items.forEachIndexed { idx, item ->
                 val row = LinearLayout(this).apply {
                     orientation = LinearLayout.HORIZONTAL
-                    setPadding(8, 10, 8, 10)
+                    setPadding(4, 12, 4, 12)
                     isClickable = true
                     isFocusable = true
                     setOnClickListener { showEditFollowUpDialog(item) }
                 }
+
+                val textCol = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                }
+
                 val display = ContactHelper.formatDisplayTitle(item.contactName, item.phoneNumber)
-                val infoText = buildString {
-                    append(display)
-                    append("\n")
+                val tvTitle = TextView(this).apply {
+                    text = display
+                    setTextColor(inkColor)
+                    textSize = 14.5f
+                    setTypeface(null, Typeface.BOLD)
+                }
+
+                val metaText = buildString {
                     append(fmt.format(Date(item.triggerAtMillis)))
                     if (item.note.isNotBlank()) {
-                        append(" • ")
+                        append("  —  ")
                         append(item.note)
                     }
                 }
-                val tv = TextView(this).apply {
-                    text = infoText
-                    setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
-                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                val tvMeta = TextView(this).apply {
+                    text = metaText
+                    setTextColor(slateColor)
+                    textSize = 12.5f
+                    fontFeatureSettings = "tnum"
+                    setPadding(0, 3, 0, 0)
                 }
+
+                textCol.addView(tvTitle)
+                textCol.addView(tvMeta)
+
                 val btnDel = Button(this, null, com.google.android.material.R.attr.borderlessButtonStyle).apply {
                     text = getString(R.string.btn_cancel)
-                    setTextColor(ContextCompat.getColor(this@MainActivity, R.color.status_warn_text))
+                    isAllCaps = false
+                    textSize = 13f
+                    setTextColor(dangerColor)
                     setOnClickListener {
                         FollowUpScheduler.cancel(this@MainActivity, item.id)
                         refreshScheduledList()
                     }
                 }
-                row.addView(tv)
+                row.addView(textCol)
                 row.addView(btnDel)
                 llScheduledList.addView(row)
+
+                if (idx < items.lastIndex) {
+                    val rowDivider = View(this).apply {
+                        layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1)
+                        setBackgroundColor(lineColor)
+                    }
+                    llScheduledList.addView(rowDivider)
+                }
             }
         }
     }

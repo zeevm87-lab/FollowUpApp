@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="22dp"
+        android:padding="20dp"
         android:minWidth="310dp">
 
         <TextView
@@ -18,27 +18,34 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/dialog_title"
-            android:textColor="@color/text_primary"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="4dp" />
+            android:textColor="@color/ledger_ink"
+            android:textSize="19sp"
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginBottom="2dp" />
 
         <TextView
             android:id="@+id/tvDialogContact"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="050-0000000"
-            android:textColor="@color/text_secondary"
-            android:textSize="15sp"
-            android:layout_marginBottom="12dp" />
+            android:textColor="@color/ledger_slate"
+            android:textSize="14sp"
+            android:fontFeatureSettings="tnum"
+            android:layout_marginBottom="14dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ledger_line"
+            android:layout_marginBottom="14dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/dialog_msg_label"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:textColor="@color/ledger_ink"
+            android:textSize="13sp"
+            android:fontFamily="sans-serif-medium"
             android:layout_marginBottom="4dp" />
 
         <RadioGroup
@@ -52,14 +59,18 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textColor="@color/ledger_ink"
+                android:buttonTint="@color/ledger_signal"
                 android:text="@string/dialog_msg_default_option" />
 
             <RadioButton
                 android:id="@+id/rbDialogCustom"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textColor="@color/ledger_ink"
+                android:buttonTint="@color/ledger_signal"
                 android:text="@string/dialog_msg_custom_option" />
         </RadioGroup>
 
@@ -70,12 +81,12 @@
             android:layout_height="wrap_content"
             android:visibility="gone"
             android:layout_marginBottom="10dp"
-            app:boxBackgroundColor="@color/card_surface"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxStrokeColor="@color/warm_primary">
+            app:boxBackgroundColor="@color/ledger_paper"
+            app:boxCornerRadiusTopStart="10dp"
+            app:boxCornerRadiusTopEnd="10dp"
+            app:boxCornerRadiusBottomStart="10dp"
+            app:boxCornerRadiusBottomEnd="10dp"
+            app:boxStrokeColor="@color/ledger_signal">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDialogCustomMsg"
@@ -84,20 +95,21 @@
                 android:hint="@string/dialog_custom_msg_hint"
                 android:minLines="2"
                 android:gravity="top|start"
-                android:textColor="@color/text_primary" />
+                android:textSize="14sp"
+                android:textColor="@color/ledger_ink" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="14dp"
-            app:boxBackgroundColor="@color/card_surface"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxStrokeColor="@color/warm_primary">
+            android:layout_marginBottom="16dp"
+            app:boxBackgroundColor="@color/ledger_paper"
+            app:boxCornerRadiusTopStart="10dp"
+            app:boxCornerRadiusTopEnd="10dp"
+            app:boxCornerRadiusBottomStart="10dp"
+            app:boxCornerRadiusBottomEnd="10dp"
+            app:boxStrokeColor="@color/ledger_signal">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNote"
@@ -105,63 +117,92 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/dialog_note_hint"
                 android:maxLines="2"
-                android:textColor="@color/text_primary" />
+                android:textSize="14sp"
+                android:textColor="@color/ledger_ink" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOneDay"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="44dp"
             android:text="@string/btn_one_day"
+            android:textAllCaps="false"
+            android:fontFamily="sans-serif-medium"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:elevation="0dp"
             app:cornerRadius="12dp"
-            app:backgroundTint="@color/warm_primary"
+            app:backgroundTint="@color/ledger_signal"
             android:layout_marginBottom="8dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnThreeDays"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="44dp"
             android:text="@string/btn_three_days"
+            android:textAllCaps="false"
+            android:fontFamily="sans-serif-medium"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:elevation="0dp"
             app:cornerRadius="12dp"
-            app:backgroundTint="@color/warm_primary"
+            app:backgroundTint="@color/ledger_signal"
             android:layout_marginBottom="8dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOneWeek"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="44dp"
             android:text="@string/btn_one_week"
+            android:textAllCaps="false"
+            android:fontFamily="sans-serif-medium"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:elevation="0dp"
             app:cornerRadius="12dp"
-            app:backgroundTint="@color/warm_primary"
+            app:backgroundTint="@color/ledger_signal"
             android:layout_marginBottom="8dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCustomTime"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="44dp"
             android:text="@string/btn_custom_time"
-            android:textColor="@color/warm_primary"
-            app:strokeColor="@color/warm_primary"
+            android:textAllCaps="false"
+            android:textColor="@color/ledger_ink"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:strokeColor="@color/ledger_line"
+            app:strokeWidth="1dp"
             app:cornerRadius="12dp"
-            android:layout_marginBottom="8dp" />
+            android:layout_marginBottom="10dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ledger_line"
+            android:layout_marginBottom="6dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnIgnoreNumber"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:text="@string/btn_ignore_number"
-            android:textColor="@color/status_warn_text"
-            android:layout_marginBottom="2dp" />
+            android:textAllCaps="false"
+            android:textSize="13sp"
+            android:textColor="@color/ledger_danger" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancel"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:text="@string/btn_cancel"
-            android:textColor="@color/text_secondary" />
+            android:textAllCaps="false"
+            android:textSize="13sp"
+            android:textColor="@color/ledger_slate" />
 
     </LinearLayout>
 </ScrollView>

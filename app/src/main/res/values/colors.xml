@@ -1,14 +1,27 @@
 <resources>
-    <color name="cream_bg">#FAF6F0</color>
-    <color name="card_surface">#FFFFFF</color>
-    <color name="card_stroke">#E8DFD3</color>
-    <color name="warm_primary">#7C624C</color>
-    <color name="warm_primary_dark">#5E4937</color>
-    <color name="warm_secondary">#B0957D</color>
-    <color name="warm_soft_chip">#F2EAE0</color>
-    <color name="text_primary">#3A3028</color>
-    <color name="text_secondary">#736559</color>
-    <color name="status_ok_bg">#F1ECE4</color>
-    <color name="status_warn_bg">#F8ECE6</color>
-    <color name="status_warn_text">#8F4A32</color>
+    <!-- Crisp Ledger Core Tokens -->
+    <color name="ledger_paper">#F7F8F6</color>
+    <color name="ledger_surface">#FFFFFF</color>
+    <color name="ledger_ink">#141C19</color>
+    <color name="ledger_slate">#5A6661</color>
+    <color name="ledger_signal">#127A4B</color>
+    <color name="ledger_signal_dark">#0D5C38</color>
+    <color name="ledger_signal_tint">#E8F4EE</color>
+    <color name="ledger_line">#E2E7E4</color>
+    <color name="ledger_danger">#B43C2E</color>
+    <color name="ledger_danger_tint">#FBECEB</color>
+
+    <!-- Compatibility Aliases -->
+    <color name="cream_bg">@color/ledger_paper</color>
+    <color name="card_surface">@color/ledger_surface</color>
+    <color name="card_stroke">@color/ledger_line</color>
+    <color name="warm_primary">@color/ledger_signal</color>
+    <color name="warm_primary_dark">@color/ledger_signal_dark</color>
+    <color name="warm_secondary">@color/ledger_slate</color>
+    <color name="warm_soft_chip">@color/ledger_signal_tint</color>
+    <color name="text_primary">@color/ledger_ink</color>
+    <color name="text_secondary">@color/ledger_slate</color>
+    <color name="status_ok_bg">@color/ledger_signal_tint</color>
+    <color name="status_warn_bg">@color/ledger_danger_tint</color>
+    <color name="status_warn_text">@color/ledger_danger</color>
 </resources>
