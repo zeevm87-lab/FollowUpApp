@@ -11,10 +11,12 @@ object FollowUpScheduler {
 
     fun calcDaysAtTenAm(context: Context, days: Int): Long {
         val skipDays = PrefsManager.getSkipDays(context)
+        val hour = PrefsManager.getDefaultReminderHour(context)
+        val minute = PrefsManager.getDefaultReminderMinute(context)
         val cal = Calendar.getInstance().apply {
             add(Calendar.DAY_OF_YEAR, days)
-            set(Calendar.HOUR_OF_DAY, 10)
-            set(Calendar.MINUTE, 0)
+            set(Calendar.HOUR_OF_DAY, hour)
+            set(Calendar.MINUTE, minute)
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
         }

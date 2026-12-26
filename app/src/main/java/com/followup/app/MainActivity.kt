@@ -2,6 +2,8 @@ package com.followup.app
 
 import android.Manifest
 import android.app.AlarmManager
+import android.app.TimePickerDialog
+import android.content.DialogInterface
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -45,6 +47,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var rgWhatsAppApp: RadioGroup
     private lateinit var etMinDuration: EditText
     private lateinit var etDefaultWaMessage: EditText
+    private lateinit var btnDefaultReminderTime: Button
+    private var selectedDefaultHour: Int = PrefsManager.DEFAULT_REMINDER_HOUR
+    private var selectedDefaultMinute: Int = PrefsManager.DEFAULT_REMINDER_MINUTE
     private lateinit var btnPermissions: Button
     private lateinit var llScheduledList: LinearLayout
     private lateinit var btnManageIgnored: Button
@@ -79,6 +84,7 @@ class MainActivity : AppCompatActivity() {
         rgWhatsAppApp = findViewById(R.id.rgWhatsAppApp)
         etMinDuration = findViewById(R.id.etMinDuration)
         etDefaultWaMessage = findViewById(R.id.etDefaultWaMessage)
+        btnDefaultReminderTime = findViewById(R.id.btnDefaultReminderTime)
         btnPermissions = findViewById(R.id.btnPermissions)
         llScheduledList = findViewById(R.id.llScheduledList)
         btnManageIgnored = findViewById(R.id.btnManageIgnored)
@@ -134,6 +140,29 @@ class MainActivity : AppCompatActivity() {
             openBackgroundReliabilitySettings()
         }
 
+        btnDefaultReminderTime.setOnClickListener {
+            val btnColor = ContextCompat.getColor(this, R.color.warm_primary)
+            val timeDialog = TimePickerDialog(
+                this,
+                android.R.style.Theme_DeviceDefault_Light_Dialog_Alert,
+                { _, hour, minute ->
+                    selectedDefaultHour = hour
+                    selectedDefaultMinute = minute
+                    btnDefaultReminderTime.text = String.format(Locale.US, "%02d:%02d", hour, minute)
+                },
+                selectedDefaultHour,
+                selectedDefaultMinute,
+                true
+            )
+            timeDialog.setButton(DialogInterface.BUTTON_POSITIVE, getString(R.string.btn_confirm), timeDialog)
+            timeDialog.setButton(DialogInterface.BUTTON_NEGATIVE, getString(R.string.btn_cancel), timeDialog)
+            timeDialog.setOnShowListener {
+                timeDialog.getButton(DialogInterface.BUTTON_POSITIVE)?.setTextColor(btnColor)
+                timeDialog.getButton(DialogInterface.BUTTON_NEGATIVE)?.setTextColor(btnColor)
+            }
+            timeDialog.show()
+        }
+
         findViewById<Button>(R.id.btnSaveSettings).setOnClickListener {
             val waPkg = if (rgWhatsAppApp.checkedRadioButtonId == R.id.rbWaBusiness) {
                 PrefsManager.WA_BUSINESS
@@ -152,6 +181,8 @@ class MainActivity : AppCompatActivity() {
 
             val defaultMsg = etDefaultWaMessage.text?.toString()?.trim().orEmpty()
             PrefsManager.setDefaultTemplate(this, defaultMsg)
+
+            PrefsManager.setDefaultReminderTime(this, selectedDefaultHour, selectedDefaultMinute)
 
             Toast.makeText(this, getString(R.string.toast_settings_saved), Toast.LENGTH_SHORT).show()
         }
@@ -304,6 +335,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         etDefaultWaMessage.setText(PrefsManager.getDefaultTemplate(this))
+
+        selectedDefaultHour = PrefsManager.getDefaultReminderHour(this)
+        selectedDefaultMinute = PrefsManager.getDefaultReminderMinute(this)
+        btnDefaultReminderTime.text = String.format(Locale.US, "%02d:%02d", selectedDefaultHour, selectedDefaultMinute)
     }
 
     private fun requiredPermissions(): List<String> {

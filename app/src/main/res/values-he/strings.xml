@@ -17,6 +17,7 @@
     <string name="hint_min_duration">ברירת מחדל: 25</string>
     <string name="label_skip_days">ימים לדילוג אוטומטי (סופי שבוע)</string>
     <string name="label_default_wa_message">הודעת ברירת מחדל ל-WhatsApp</string>
+    <string name="label_default_reminder_time">שעת ברירת מחדל לתזכורת</string>
     <string name="skip_days_hint">תזכורות שנופלות על הימים המסומנים יידחו אוטומטית ליום הפנוי הבא.</string>
     <string name="day_sun">א</string>
     <string name="day_mon">ב</string>
@@ -52,9 +53,9 @@
     <string name="toast_already_exempt">האפליקציה כבר מוחרגת מסוללה ומאושרת להתראות מדויקות!</string>
     <string name="toast_reminder_updated">התזכורת עודכנה</string>
     <string name="toast_pick_future">יש לבחור מועד עתידי</string>
-    <string name="toast_scheduled_days">נקבע פולו-אפ בעוד %1$s ב-10:00</string>
+    <string name="toast_scheduled_days">נקבע פולו-אפ בעוד %1$s ב-%2$s</string>
     <string name="toast_scheduled_custom">נקבע פולו-אפ מותאם אישית!</string>
-    <string name="toast_quick_scheduled">נקבע פולו-אפ ל-%1$s (10:00)</string>
+    <string name="toast_quick_scheduled">נקבע פולו-אפ ל-%1$s (%2$s)</string>
     <string name="toast_number_ignored">לא יוצע שוב פולו-אפ למספר הזה</string>
     <string name="sample_contact_name">לקוח לדוגמה</string>
 
@@ -64,9 +65,9 @@
     <string name="dialog_msg_custom_option">הודעה מותאמת אישית ללקוח זה</string>
     <string name="dialog_custom_msg_hint">כתוב הודעת Whatsapp מותאמת...</string>
     <string name="dialog_note_hint">הערה אישית לעצמך (על מה דיברתם?)</string>
-    <string name="btn_one_day">מחר ב-10:00</string>
-    <string name="btn_three_days">בעוד 3 ימים (10:00)</string>
-    <string name="btn_one_week">בעוד שבוע (10:00)</string>
+    <string name="btn_one_day">מחר ב-%1$s</string>
+    <string name="btn_three_days">בעוד 3 ימים (%1$s)</string>
+    <string name="btn_one_week">בעוד שבוע (%1$s)</string>
     <string name="btn_custom_time">בחירת תאריך ושעה מותאמים אישית</string>
     <string name="btn_ignore_number">לא להציע שוב למספר הזה</string>
 
@@ -88,7 +89,7 @@
     <string name="service_notif_text">פועל בשקט ברקע</string>
 
     <string name="post_call_title">פולו-אפ עם %1$s</string>
-    <string name="post_call_text">בחר זמן (10:00) או לחץ להתאמת הודעה והערה</string>
+    <string name="post_call_text">בחר זמן (%1$s) או לחץ להתאמת הודעה והערה</string>
     <string name="action_tomorrow">מחר</string>
     <string name="action_three_days">3 ימים</string>
     <string name="action_one_week">שבוע</string>

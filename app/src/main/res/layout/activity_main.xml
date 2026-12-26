@@ -419,6 +419,37 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:text="@string/label_default_reminder_time"
+                            android:textColor="@color/ledger_ink"
+                            android:textSize="14sp"
+                            android:fontFamily="sans-serif-medium"
+                            android:layout_marginBottom="8dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDefaultReminderTime"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:text="10:00"
+                            android:textAllCaps="false"
+                            android:textColor="@color/ledger_ink"
+                            android:fontFeatureSettings="tnum"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            app:strokeColor="@color/ledger_line"
+                            app:strokeWidth="1dp"
+                            app:cornerRadius="10dp"
+                            android:layout_marginBottom="14dp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/ledger_line"
+                            android:layout_marginBottom="14dp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:text="@string/label_default_wa_message"
                             android:textColor="@color/ledger_ink"
                             android:textSize="14sp"

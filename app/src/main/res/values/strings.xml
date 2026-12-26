@@ -17,6 +17,7 @@
     <string name="hint_min_duration">Default: 25</string>
     <string name="label_skip_days">Skip days automatically (weekends)</string>
     <string name="label_default_wa_message">Default WhatsApp message</string>
+    <string name="label_default_reminder_time">Default reminder time</string>
     <string name="skip_days_hint">Follow-ups falling on checked days will move to the next open day.</string>
     <string name="day_sun">S</string>
     <string name="day_mon">M</string>
@@ -52,9 +53,9 @@
     <string name="toast_already_exempt">Already exempt from battery optimization &amp; exact alarms!</string>
     <string name="toast_reminder_updated">Reminder updated</string>
     <string name="toast_pick_future">Please select a future date and time</string>
-    <string name="toast_scheduled_days">Follow-up set in %1$s at 10:00</string>
+    <string name="toast_scheduled_days">Follow-up set in %1$s at %2$s</string>
     <string name="toast_scheduled_custom">Custom follow-up scheduled!</string>
-    <string name="toast_quick_scheduled">Follow-up set for %1$s (10:00)</string>
+    <string name="toast_quick_scheduled">Follow-up set for %1$s (%2$s)</string>
     <string name="toast_number_ignored">Will not suggest follow-ups for this number again</string>
     <string name="sample_contact_name">Sample Client</string>
 
@@ -64,9 +65,9 @@
     <string name="dialog_msg_custom_option">Custom message for this client</string>
     <string name="dialog_custom_msg_hint">Write a custom Whatsapp message...</string>
     <string name="dialog_note_hint">Personal note (what did you talk about?)</string>
-    <string name="btn_one_day">Tomorrow at 10:00</string>
-    <string name="btn_three_days">In 3 days (10:00)</string>
-    <string name="btn_one_week">In 1 week (10:00)</string>
+    <string name="btn_one_day">Tomorrow at %1$s</string>
+    <string name="btn_three_days">In 3 days (%1$s)</string>
+    <string name="btn_one_week">In 1 week (%1$s)</string>
     <string name="btn_custom_time">Pick custom date &amp; time</string>
     <string name="btn_ignore_number">Do not suggest again for this number</string>
 
@@ -88,7 +89,7 @@
     <string name="service_notif_text">Running quietly in the background</string>
 
     <string name="post_call_title">Follow-up with %1$s</string>
-    <string name="post_call_text">Pick a time (10:00) or tap to customize message &amp; note</string>
+    <string name="post_call_text">Pick a time (%1$s) or tap to customize message &amp; note</string>
     <string name="action_tomorrow">Tomorrow</string>
     <string name="action_three_days">3 days</string>
     <string name="action_one_week">1 week</string>

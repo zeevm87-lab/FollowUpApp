@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Calendar
+import java.util.Locale
 
 data class ScheduledFollowUp(
     val id: Int,
@@ -29,11 +30,15 @@ object PrefsManager {
     const val KEY_IGNORED_NUMBERS = "ignored_numbers"
     private const val KEY_SKIP_DAYS = "skip_days_of_week"
     private const val KEY_DEFAULT_WA_MESSAGE = "default_wa_message"
+    private const val KEY_DEFAULT_HOUR = "default_reminder_hour"
+    private const val KEY_DEFAULT_MINUTE = "default_reminder_minute"
 
     const val WA_REGULAR = "com.whatsapp"
     const val WA_BUSINESS = "com.whatsapp.w4b"
 
     const val DEFAULT_MIN_DURATION_SEC = 25
+    const val DEFAULT_REMINDER_HOUR = 10
+    const val DEFAULT_REMINDER_MINUTE = 0
 
     fun getDefaultTemplate(context: Context): String {
         val saved = getPrefs(context).getString(KEY_DEFAULT_WA_MESSAGE, null)?.trim()
@@ -65,6 +70,22 @@ object PrefsManager {
     fun setMinCallDurationSeconds(context: Context, seconds: Int) {
         getPrefs(context).edit().putInt(KEY_MIN_DURATION, seconds.coerceAtLeast(0)).apply()
     }
+
+    fun getDefaultReminderHour(context: Context): Int =
+        getPrefs(context).getInt(KEY_DEFAULT_HOUR, DEFAULT_REMINDER_HOUR).coerceIn(0, 23)
+
+    fun getDefaultReminderMinute(context: Context): Int =
+        getPrefs(context).getInt(KEY_DEFAULT_MINUTE, DEFAULT_REMINDER_MINUTE).coerceIn(0, 59)
+
+    fun setDefaultReminderTime(context: Context, hour: Int, minute: Int) {
+        getPrefs(context).edit()
+            .putInt(KEY_DEFAULT_HOUR, hour.coerceIn(0, 23))
+            .putInt(KEY_DEFAULT_MINUTE, minute.coerceIn(0, 59))
+            .apply()
+    }
+
+    fun getFormattedDefaultTime(context: Context): String =
+        String.format(Locale.US, "%02d:%02d", getDefaultReminderHour(context), getDefaultReminderMinute(context))
 
     fun normalizePhoneKey(raw: String): String {
         val digits = raw.filter { it.isDigit() }

@@ -25,7 +25,7 @@ class QuickScheduleReceiver : BroadcastReceiver() {
         val display = ContactHelper.formatDisplayTitle(contactName, phone)
         Toast.makeText(
             context,
-            context.getString(R.string.toast_quick_scheduled, display),
+            context.getString(R.string.toast_quick_scheduled, display, PrefsManager.getFormattedDefaultTime(context)),
             Toast.LENGTH_SHORT
         ).show()
     }

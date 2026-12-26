@@ -95,7 +95,7 @@ object NotificationHelper {
         val builder = NotificationCompat.Builder(context, CHANNEL_POST_CALL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.post_call_title, display))
-            .setContentText(context.getString(R.string.post_call_text))
+            .setContentText(context.getString(R.string.post_call_text, PrefsManager.getFormattedDefaultTime(context)))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setContentIntent(contentPendingIntent)

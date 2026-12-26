@@ -49,13 +49,22 @@ class ScheduleDialogActivity : AppCompatActivity() {
         val displayTitle = ContactHelper.formatDisplayTitle(contactName, phone)
         findViewById<TextView>(R.id.tvDialogContact).text = displayTitle
 
-        findViewById<Button>(R.id.btnOneDay).setOnClickListener {
+        val defaultTime = PrefsManager.getFormattedDefaultTime(this)
+        val btnOneDay = findViewById<Button>(R.id.btnOneDay)
+        val btnThreeDays = findViewById<Button>(R.id.btnThreeDays)
+        val btnOneWeek = findViewById<Button>(R.id.btnOneWeek)
+
+        btnOneDay.text = getString(R.string.btn_one_day, defaultTime)
+        btnThreeDays.text = getString(R.string.btn_three_days, defaultTime)
+        btnOneWeek.text = getString(R.string.btn_one_week, defaultTime)
+
+        btnOneDay.setOnClickListener {
             scheduleDays(phone, contactName, 1, getString(R.string.delay_one_day))
         }
-        findViewById<Button>(R.id.btnThreeDays).setOnClickListener {
+        btnThreeDays.setOnClickListener {
             scheduleDays(phone, contactName, 3, getString(R.string.delay_three_days))
         }
-        findViewById<Button>(R.id.btnOneWeek).setOnClickListener {
+        btnOneWeek.setOnClickListener {
             scheduleDays(phone, contactName, 7, getString(R.string.delay_one_week))
         }
         findViewById<Button>(R.id.btnCustomTime).setOnClickListener {
@@ -85,7 +94,7 @@ class ScheduleDialogActivity : AppCompatActivity() {
         val msg = getChosenMessage()
         val triggerAt = FollowUpScheduler.calcDaysAtTenAm(this, days)
         FollowUpScheduler.schedule(this, phone, contactName, triggerAt, label, note, msg)
-        Toast.makeText(this, getString(R.string.toast_scheduled_days, label), Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.toast_scheduled_days, label, PrefsManager.getFormattedDefaultTime(this)), Toast.LENGTH_SHORT).show()
         finish()
     }
 
@@ -122,8 +131,8 @@ class ScheduleDialogActivity : AppCompatActivity() {
                         Toast.makeText(this, getString(R.string.toast_scheduled_custom), Toast.LENGTH_SHORT).show()
                         finish()
                     },
-                    10,
-                    0,
+                    PrefsManager.getDefaultReminderHour(this),
+                    PrefsManager.getDefaultReminderMinute(this),
                     true
                 )
                 timeDialog.setButton(DialogInterface.BUTTON_POSITIVE, getString(R.string.btn_confirm), timeDialog)
