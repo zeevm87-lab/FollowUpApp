@@ -5,14 +5,14 @@ plugins {
 
 android {
     namespace = "com.followup.app"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.zeevmaayan.whatsappfollowup"
         minSdk = 26
-        targetSdk = 34
-        versionCode = 14
-        versionName = "1.0.2"
+        targetSdk = 36
+        versionCode = 15
+        versionName = "1.0.3"
     }
 
     signingConfigs {
