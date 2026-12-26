@@ -28,14 +28,26 @@ object PrefsManager {
     private const val KEY_LAST_POST_CALL_NOTIF_TIME = "last_post_call_notif_time"
     const val KEY_IGNORED_NUMBERS = "ignored_numbers"
     private const val KEY_SKIP_DAYS = "skip_days_of_week"
+    private const val KEY_DEFAULT_WA_MESSAGE = "default_wa_message"
 
     const val WA_REGULAR = "com.whatsapp"
     const val WA_BUSINESS = "com.whatsapp.w4b"
 
     const val DEFAULT_MIN_DURATION_SEC = 25
 
-    fun getDefaultTemplate(context: Context): String =
-        context.getString(R.string.default_wa_template)
+    fun getDefaultTemplate(context: Context): String {
+        val saved = getPrefs(context).getString(KEY_DEFAULT_WA_MESSAGE, null)?.trim()
+        return if (!saved.isNullOrEmpty()) saved else context.getString(R.string.default_wa_template)
+    }
+
+    fun setDefaultTemplate(context: Context, message: String) {
+        val trimmed = message.trim()
+        if (trimmed.isEmpty()) {
+            getPrefs(context).edit().remove(KEY_DEFAULT_WA_MESSAGE).apply()
+        } else {
+            getPrefs(context).edit().putString(KEY_DEFAULT_WA_MESSAGE, trimmed).apply()
+        }
+    }
 
     fun getPrefs(context: Context): SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)

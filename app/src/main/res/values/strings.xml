@@ -16,14 +16,15 @@
     <string name="label_min_duration">Minimum call duration for follow-up (seconds)</string>
     <string name="hint_min_duration">Default: 25</string>
     <string name="label_skip_days">Skip days automatically (weekends)</string>
+    <string name="label_default_wa_message">Default WhatsApp message</string>
     <string name="skip_days_hint">Follow-ups falling on checked days will move to the next open day.</string>
-    <string name="day_sun">Sun</string>
-    <string name="day_mon">Mon</string>
-    <string name="day_tue">Tue</string>
-    <string name="day_wed">Wed</string>
-    <string name="day_thu">Thu</string>
-    <string name="day_fri">Fri</string>
-    <string name="day_sat">Sat</string>
+    <string name="day_sun">S</string>
+    <string name="day_mon">M</string>
+    <string name="day_tue">T</string>
+    <string name="day_wed">W</string>
+    <string name="day_thu">T</string>
+    <string name="day_fri">F</string>
+    <string name="day_sat">S</string>
 
     <string name="btn_manage_ignored">Ignored numbers (%1$d)</string>
     <string name="ignored_dialog_title">Ignored Numbers</string>
@@ -83,8 +84,8 @@
     <string name="ch_service_name">Background Service</string>
     <string name="ch_service_desc">Keeps call detection active when the app is closed</string>
 
-    <string name="service_notif_title">Follow-Up for Whatsapp is active</string>
-    <string name="service_notif_text">Waiting for a call to end</string>
+    <string name="service_notif_title">Call monitoring active</string>
+    <string name="service_notif_text">Running quietly in the background</string>
 
     <string name="post_call_title">Follow-up with %1$s</string>
     <string name="post_call_text">Pick a time (10:00) or tap to customize message &amp; note</string>

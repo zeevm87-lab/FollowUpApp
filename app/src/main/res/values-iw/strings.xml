@@ -16,6 +16,7 @@
     <string name="label_min_duration">משך שיחה מינימלי להקפצת פולו-אפ (בשניות)</string>
     <string name="hint_min_duration">ברירת מחדל: 25</string>
     <string name="label_skip_days">ימים לדילוג אוטומטי (סופי שבוע)</string>
+    <string name="label_default_wa_message">הודעת ברירת מחדל ל-WhatsApp</string>
     <string name="skip_days_hint">תזכורות שנופלות על הימים המסומנים יידחו אוטומטית ליום הפנוי הבא.</string>
     <string name="day_sun">א</string>
     <string name="day_mon">ב</string>
@@ -83,8 +84,8 @@
     <string name="ch_service_name">שירות פעיל ברקע</string>
     <string name="ch_service_desc">שומר על זיהוי שיחות פעיל גם כשהאפליקציה סגורה</string>
 
-    <string name="service_notif_title">פולו אפ ל-Whatsapp פעיל ברקע</string>
-    <string name="service_notif_text">ממתין לסיום שיחה</string>
+    <string name="service_notif_title">ניטור שיחות פעיל</string>
+    <string name="service_notif_text">פועל בשקט ברקע</string>
 
     <string name="post_call_title">פולו-אפ עם %1$s</string>
     <string name="post_call_text">בחר זמן (10:00) או לחץ להתאמת הודעה והערה</string>

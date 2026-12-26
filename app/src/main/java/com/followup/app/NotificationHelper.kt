@@ -68,6 +68,8 @@ object NotificationHelper {
             .setPriority(NotificationCompat.PRIORITY_MIN)
             .setOngoing(true)
             .setSilent(true)
+            .setShowWhen(false)
+            .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setContentIntent(pi)
             .build()
     }

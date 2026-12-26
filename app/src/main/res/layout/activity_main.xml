@@ -272,7 +272,6 @@
                                 android:layout_height="wrap_content"
                                 android:inputType="number"
                                 android:fontFeatureSettings="tnum"
-                                android:hint="@string/hint_min_duration"
                                 android:textColor="@color/ledger_ink" />
                         </com.google.android.material.textfield.TextInputLayout>
 
@@ -312,6 +311,11 @@
                                 android:layout_weight="1"
                                 android:text="@string/day_sun"
                                 android:textSize="12sp"
+                                android:maxLines="1"
+                                android:singleLine="true"
+                                android:minWidth="0dp"
+                                android:paddingStart="0dp"
+                                android:paddingEnd="0dp"
                                 android:textColor="@color/ledger_ink"
                                 android:buttonTint="@color/ledger_signal" />
 
@@ -322,6 +326,11 @@
                                 android:layout_weight="1"
                                 android:text="@string/day_mon"
                                 android:textSize="12sp"
+                                android:maxLines="1"
+                                android:singleLine="true"
+                                android:minWidth="0dp"
+                                android:paddingStart="0dp"
+                                android:paddingEnd="0dp"
                                 android:textColor="@color/ledger_ink"
                                 android:buttonTint="@color/ledger_signal" />
 
@@ -332,6 +341,11 @@
                                 android:layout_weight="1"
                                 android:text="@string/day_tue"
                                 android:textSize="12sp"
+                                android:maxLines="1"
+                                android:singleLine="true"
+                                android:minWidth="0dp"
+                                android:paddingStart="0dp"
+                                android:paddingEnd="0dp"
                                 android:textColor="@color/ledger_ink"
                                 android:buttonTint="@color/ledger_signal" />
 
@@ -342,6 +356,11 @@
                                 android:layout_weight="1"
                                 android:text="@string/day_wed"
                                 android:textSize="12sp"
+                                android:maxLines="1"
+                                android:singleLine="true"
+                                android:minWidth="0dp"
+                                android:paddingStart="0dp"
+                                android:paddingEnd="0dp"
                                 android:textColor="@color/ledger_ink"
                                 android:buttonTint="@color/ledger_signal" />
 
@@ -352,6 +371,11 @@
                                 android:layout_weight="1"
                                 android:text="@string/day_thu"
                                 android:textSize="12sp"
+                                android:maxLines="1"
+                                android:singleLine="true"
+                                android:minWidth="0dp"
+                                android:paddingStart="0dp"
+                                android:paddingEnd="0dp"
                                 android:textColor="@color/ledger_ink"
                                 android:buttonTint="@color/ledger_signal" />
 
@@ -362,6 +386,11 @@
                                 android:layout_weight="1"
                                 android:text="@string/day_fri"
                                 android:textSize="12sp"
+                                android:maxLines="1"
+                                android:singleLine="true"
+                                android:minWidth="0dp"
+                                android:paddingStart="0dp"
+                                android:paddingEnd="0dp"
                                 android:textColor="@color/ledger_ink"
                                 android:buttonTint="@color/ledger_signal" />
 
@@ -372,9 +401,51 @@
                                 android:layout_weight="1"
                                 android:text="@string/day_sat"
                                 android:textSize="12sp"
+                                android:maxLines="1"
+                                android:singleLine="true"
+                                android:minWidth="0dp"
+                                android:paddingStart="0dp"
+                                android:paddingEnd="0dp"
                                 android:textColor="@color/ledger_ink"
                                 android:buttonTint="@color/ledger_signal" />
                         </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/ledger_line"
+                            android:layout_marginBottom="14dp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/label_default_wa_message"
+                            android:textColor="@color/ledger_ink"
+                            android:textSize="14sp"
+                            android:fontFamily="sans-serif-medium"
+                            android:layout_marginBottom="8dp" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            app:boxBackgroundColor="@color/ledger_paper"
+                            app:boxCornerRadiusTopStart="10dp"
+                            app:boxCornerRadiusTopEnd="10dp"
+                            app:boxCornerRadiusBottomStart="10dp"
+                            app:boxCornerRadiusBottomEnd="10dp"
+                            app:boxStrokeColor="@color/ledger_signal">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etDefaultWaMessage"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minLines="2"
+                                android:gravity="top|start"
+                                android:textSize="14sp"
+                                android:textColor="@color/ledger_ink" />
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnSaveSettings"

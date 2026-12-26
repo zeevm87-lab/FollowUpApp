@@ -9,7 +9,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
-import android.widget.RadioGroup
+import android.widget.CheckBox
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -19,7 +19,7 @@ import java.util.Calendar
 
 class ScheduleDialogActivity : AppCompatActivity() {
 
-    private lateinit var rgDialogMsgMode: RadioGroup
+    private lateinit var cbCustomMsg: CheckBox
     private lateinit var tilDialogCustomMsg: TextInputLayout
     private lateinit var etDialogCustomMsg: EditText
     private lateinit var etNote: EditText
@@ -37,14 +37,13 @@ class ScheduleDialogActivity : AppCompatActivity() {
             nm.cancel(notifId)
         }
 
-        rgDialogMsgMode = findViewById(R.id.rgDialogMsgMode)
+        cbCustomMsg = findViewById(R.id.cbCustomMsg)
         tilDialogCustomMsg = findViewById(R.id.tilDialogCustomMsg)
         etDialogCustomMsg = findViewById(R.id.etDialogCustomMsg)
         etNote = findViewById(R.id.etNote)
 
-        etDialogCustomMsg.setText(PrefsManager.getDefaultTemplate(this))
-        rgDialogMsgMode.setOnCheckedChangeListener { _, checkedId ->
-            tilDialogCustomMsg.visibility = if (checkedId == R.id.rbDialogCustom) View.VISIBLE else View.GONE
+        cbCustomMsg.setOnCheckedChangeListener { _, isChecked ->
+            tilDialogCustomMsg.visibility = if (isChecked) View.VISIBLE else View.GONE
         }
 
         val displayTitle = ContactHelper.formatDisplayTitle(contactName, phone)
@@ -74,7 +73,7 @@ class ScheduleDialogActivity : AppCompatActivity() {
 
     private fun getChosenMessage(): String {
         val defaultTpl = PrefsManager.getDefaultTemplate(this)
-        return if (rgDialogMsgMode.checkedRadioButtonId == R.id.rbDialogCustom) {
+        return if (cbCustomMsg.isChecked) {
             etDialogCustomMsg.text?.toString()?.trim().orEmpty().ifBlank { defaultTpl }
         } else {
             defaultTpl

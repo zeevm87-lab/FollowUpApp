@@ -44,6 +44,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvLastCallDebug: TextView
     private lateinit var rgWhatsAppApp: RadioGroup
     private lateinit var etMinDuration: EditText
+    private lateinit var etDefaultWaMessage: EditText
+    private lateinit var btnPermissions: Button
     private lateinit var llScheduledList: LinearLayout
     private lateinit var btnManageIgnored: Button
 
@@ -76,6 +78,8 @@ class MainActivity : AppCompatActivity() {
         tvLastCallDebug = findViewById(R.id.tvLastCallDebug)
         rgWhatsAppApp = findViewById(R.id.rgWhatsAppApp)
         etMinDuration = findViewById(R.id.etMinDuration)
+        etDefaultWaMessage = findViewById(R.id.etDefaultWaMessage)
+        btnPermissions = findViewById(R.id.btnPermissions)
         llScheduledList = findViewById(R.id.llScheduledList)
         btnManageIgnored = findViewById(R.id.btnManageIgnored)
 
@@ -122,7 +126,7 @@ class MainActivity : AppCompatActivity() {
         updateIgnoredButtonText()
         refreshScheduledList()
 
-        findViewById<Button>(R.id.btnPermissions).setOnClickListener {
+        btnPermissions.setOnClickListener {
             requestAllPermissions()
         }
 
@@ -145,6 +149,9 @@ class MainActivity : AppCompatActivity() {
 
             val selectedSkipDays = dayCheckBoxes.filterValues { it.isChecked }.keys
             PrefsManager.setSkipDays(this, selectedSkipDays)
+
+            val defaultMsg = etDefaultWaMessage.text?.toString()?.trim().orEmpty()
+            PrefsManager.setDefaultTemplate(this, defaultMsg)
 
             Toast.makeText(this, getString(R.string.toast_settings_saved), Toast.LENGTH_SHORT).show()
         }
@@ -295,6 +302,8 @@ class MainActivity : AppCompatActivity() {
         for ((dayConst, cb) in dayCheckBoxes) {
             cb.isChecked = skipDays.contains(dayConst)
         }
+
+        etDefaultWaMessage.setText(PrefsManager.getDefaultTemplate(this))
     }
 
     private fun requiredPermissions(): List<String> {
@@ -315,9 +324,11 @@ class MainActivity : AppCompatActivity() {
         }
         if (missing.isEmpty()) {
             tvStatus.text = getString(R.string.status_ready)
+            btnPermissions.visibility = View.GONE
             CallMonitorService.start(this)
         } else {
             tvStatus.text = getString(R.string.status_missing_permissions, missing.size)
+            btnPermissions.visibility = View.VISIBLE
         }
     }
 

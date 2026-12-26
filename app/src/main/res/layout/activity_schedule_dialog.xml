@@ -39,40 +39,16 @@
             android:background="@color/ledger_line"
             android:layout_marginBottom="14dp" />
 
-        <TextView
+        <CheckBox
+            android:id="@+id/cbCustomMsg"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/dialog_msg_label"
-            android:textColor="@color/ledger_ink"
+            android:checked="false"
             android:textSize="13sp"
-            android:fontFamily="sans-serif-medium"
-            android:layout_marginBottom="4dp" />
-
-        <RadioGroup
-            android:id="@+id/rgDialogMsgMode"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp">
-
-            <RadioButton
-                android:id="@+id/rbDialogDefault"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:checked="true"
-                android:textSize="13sp"
-                android:textColor="@color/ledger_ink"
-                android:buttonTint="@color/ledger_signal"
-                android:text="@string/dialog_msg_default_option" />
-
-            <RadioButton
-                android:id="@+id/rbDialogCustom"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="13sp"
-                android:textColor="@color/ledger_ink"
-                android:buttonTint="@color/ledger_signal"
-                android:text="@string/dialog_msg_custom_option" />
-        </RadioGroup>
+            android:textColor="@color/ledger_ink"
+            android:buttonTint="@color/ledger_signal"
+            android:text="@string/dialog_msg_custom_option"
+            android:layout_marginBottom="8dp" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilDialogCustomMsg"
